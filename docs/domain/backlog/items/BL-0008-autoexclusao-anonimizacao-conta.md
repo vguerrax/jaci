@@ -1,33 +1,36 @@
-# BL-0008 — Disponibilizar autoexclusão e anonimização de conta
+# BL-0008 — Homologar reset e implementar callback de exclusão via Tupã
 
 ## Identificação e entrada
 
 | Campo | Valor |
 | --- | --- |
 | ID | `BL-0008` |
-| Título | Disponibilizar autoexclusão e anonimização de conta |
+| Título | Homologar reset e implementar callback de exclusão via Tupã |
 | Versão-alvo | `1.6.0` |
 | Tipo | `melhoria` |
-| Estado | `pronto_para_refinamento` |
+| Estado | `pronto_para_implementacao` |
 | Severidade | `N/A` |
 | Prioridade | `P1` |
 | Data de entrada | `2026-07-24` |
 | Origem | Limitação do MVP registrada nos Termos de Uso e na Política de Privacidade |
 | Ambiente/versão | Estado de `develop` em `2026-07-24` |
 | Responsável | Engenharia Jaci |
-| Atualizado em | `2026-11-10` |
+| Atualizado em | `2026-11-24` |
 
 ### Comportamento observado
 
-O usuário não pode solicitar e acompanhar a exclusão da própria conta pela
-aplicação. O fluxo atual depende de contato por escrito com o suporte e de
-tratamento manual pelo operador.
+O reset de senha foi publicado no Jaci 1.5.0, mas ainda precisa ser homologado
+contra o contrato de `Product.base_url` do Tupã 1.2.0. O usuário não pode
+solicitar e acompanhar a exclusão da própria conta pela aplicação, e o Jaci não
+expõe o callback idempotente esperado pela saga do Tupã.
 
 ### Comportamento esperado
 
-O usuário deve dispor de fluxo seguro para solicitar exclusão e anonimização,
-respeitando identidade centralizada no Tupã, vínculos em grupos compartilhados,
-preservação legítima do histórico e prazos informados nos documentos legais.
+O reset existente deve continuar delegado ao Tupã, com token opaco e sem
+vazamento. O usuário deve dispor de fluxo seguro para solicitar exclusão e
+anonimização, e o Jaci deve expor `DELETE /internal/users/{user_id}` com JWT
+RS256, respeitando vínculos em grupos compartilhados, preservação legítima do
+histórico, propriedade e os prazos informados nos documentos legais.
 
 ### Impacto e abrangência
 
@@ -58,8 +61,8 @@ legais e aguardar processamento manual.
 | Campo | Valor |
 | --- | --- |
 | Confirmação | `confirmado` |
-| Classificação | Melhoria de conformidade e experiência para integrar o Jaci ao fluxo central de solicitações LGPD e anonimizar a conta local sem apagar dados compartilhados ou históricos legítimos |
-| Domínio afetado | Conta e perfil local, identidade Tupã, grupos e propriedade, autoria de execuções, auditoria, sessões e estado offline |
+| Classificação | Melhoria de conformidade e integração para homologar o reset existente e integrar o Jaci ao fluxo central de solicitações LGPD/callback sem apagar dados compartilhados ou históricos legítimos |
+| Domínio afetado | Reset de senha, conta e perfil local, identidade Tupã, grupos e propriedade, autoria de execuções, auditoria, sessões e estado offline |
 | Regras de negócio afetadas | Limitar a solicitação ao produto Jaci; preservar grupos e registros históricos após anonimização, inclusive quando o solicitante for o único membro; transferir ou desvincular propriedade sem cruzar grupos; não restaurar identificadores por sincronização; preservar recorrência e snapshots independentes de templates e execuções |
 | Risco de segurança | Alto — solicitação, cancelamento e callback são operações sensíveis; exigem autenticação forte, validação integral do JWT do Tupã, idempotência, menor privilégio e revogação de sessões sem expor identificadores ou permitir exclusão de outra conta |
 | Risco de LGPD | Alto — o fluxo exerce direitos do titular e precisa distinguir anonimização, eliminação e retenção legítima, registrar prazos e evidências e manter os documentos legais coerentes com o tratamento efetivo |
@@ -68,26 +71,25 @@ legais e aguardar processamento manual.
 | Risco ao histórico financeiro | Alto — valores, itens e execuções compartilhados devem permanecer íntegros e atribuídos a uma identidade anonimizada, sem exclusão em cascata ou perda da rastreabilidade legítima |
 | Risco à recorrência | Médio — anonimização e mudança de propriedade não podem recalcular ciclos, duplicar próximas execuções nem deixar processamento futuro dependente de uma conta desativada |
 | Risco à separação template/execução | Médio — a anonimização não pode propagar mudanças entre templates e execuções nem remover snapshots e vínculos históricos existentes |
-| Dependências | Fluxo do Tupã para `POST/GET /requests`, cancelamento, carência de 30 dias e saga; contrato de callback `DELETE /internal/users/{user_id}` autenticado por JWT e configuração do endpoint do Jaci; inventário local de identificadores e restrições referenciais; definição no refinamento de pseudonimização, propriedade de grupos, retenção, sessões, caches e filas offline |
+| Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia quando o usuário for único owner de grupo |
 | Duplicidades | Nenhuma identificada no Jaci; a saga e o contrato de exclusão já entregues pelo Tupã são dependências externas, não uma duplicidade desta adaptação local |
 | Responsável pela próxima etapa | Engenharia Jaci |
-| Próximo passo | Refinar a jornada mobile-first de solicitação, acompanhamento e cancelamento, o callback idempotente do Tupã, reautenticação, anonimização e propriedade de grupos, retenção, revogação de sessões, limpeza offline e atualização dos documentos legais |
+| Próximo passo | Apresentar o refinamento versionado e aguardar aprovação explícita antes de criar testes executáveis, código, migrations, templates ou ativos |
 
 ## Acompanhamento até produção
 
-- Documento refinado: ainda não criado.
+- Documento refinado: [Refinamento BL-0008](../../tasks/BL-0008-autoexclusao-anonimizacao-conta.md).
 - Implementação (commits/PRs): ainda não iniciada.
-- Validações: triagem baseada nos Termos de Uso, na Política de Privacidade,
-  nos modelos e vínculos referenciais do Jaci e no contrato de exclusão e na
-  saga já disponíveis no Tupã; validações de implementação ainda não iniciadas.
+- Validações: refinamento documental confrontado com o reset publicado na 1.5.0,
+  os modelos/vínculos do Jaci e os contratos do Tupã; validações executáveis de
+  implementação ainda não iniciadas.
 - Publicação: ainda não publicada.
 - Itens relacionados: contrato de exclusão de conta e saga do repositório Tupã.
 
 ### Impedimentos
 
-- Nenhum registrado; os contratos necessários já existem no Tupã, e as regras
-  detalhadas de retenção, pseudonimização e propriedade serão definidas no
-  refinamento sem bloquear a promoção do item.
+- A ativação depende da publicação do Tupã 1.2.0 e da configuração da URL do
+  produto. Isso não impede a implementação local depois da aprovação.
 
 ## Histórico
 
@@ -98,3 +100,5 @@ legais e aguardar processamento manual.
 | `2026-08-05 22:24 -03` | Codex | `em_triagem` -> `pronto_para_refinamento` | Classificação, riscos, dependências, duplicidades, responsável e próximo passo definidos |
 | `2026-10-28 20:40 -03` | Codex | Versão-alvo 1.7.0 associada | Roadmap aprovado para formalização; estado e prioridade preservados, sem autorizar implementação |
 | `2026-11-10` | Usuário/Codex | Versão-alvo 1.7.0 → 1.6.0 | Roadmap refeito após aborto da BL-0007/BL-0009; escopo remanescente antecipado em uma versão, estados e gates preservados |
+| `2026-11-24` | Usuário/Codex | Escopo ampliado para homologação do reset e callback; `pronto_para_refinamento` → `em_refinamento` | Dependências externas do Tupã 1.2.0 e solicitação de uma task combinada por consumidor |
+| `2026-11-24` | Codex | `em_refinamento` → `pronto_para_implementacao` | Jornada, ownership, contratos de reset/callback, fatias, TDD futuro e validações definidos; nenhum artefato executável criado |

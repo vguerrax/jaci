@@ -14,7 +14,7 @@ O [índice](README.md) e os itens são a fonte dos estados; esta visão não os 
 | --- | --- | --- |
 | 1.4.0 | Ferramentas, ambiente isolado, testes e rastreabilidade offline | [BL-0026](items/BL-0026-ferramentas-ambiente-testes.md), [BL-0011](items/BL-0011-ampliar-cobertura-testes-ui.md), [BL-0001](items/BL-0001-operacao-offline-cobertura-rastreabilidade.md) |
 | 1.5.0 | Redefinição de senha e continuidade da sessão | [BL-0010](items/BL-0010-reset-senha-login-area-logada.md), [BL-0019](items/BL-0019-sessao-autenticada-oito-horas-inatividade.md) |
-| 1.6.0 | Exclusão e anonimização de conta | [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) |
+| 1.6.0 | Homologação do reset, exclusão e anonimização de conta | [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) |
 | 1.7.0 | Ordenação de compras, categorias e autocomplete | [BL-0023](items/BL-0023-priorizar-compras-status-data.md), [BL-0022](items/BL-0022-unificar-lista-categorias.md), [BL-0024](items/BL-0024-autocomplete-itens-historico.md) |
 | 1.8.0 | Unidades de medida | [BL-0002](items/BL-0002-unidades-medida.md) |
 | 1.9.0 | Histórico de preços | [BL-0003](items/BL-0003-historico-precos.md) |
@@ -214,7 +214,8 @@ produção; arquivos reais de ambiente preservados. Jaci 1.5.0 ainda não public
 
 Usuário confirmou publicação; BL-0010 e BL-0019 concluídas com seus aceites
 manuais aprovados. Ver [registro e ressalva de rastreabilidade](../../releases/1.5.0-publicacao.md#registro-de-publicação--2026-11-11).
-A 1.6.0 permanece planejada exclusivamente para BL-0008: solicitação,
-acompanhamento e cancelamento de exclusão de conta, integração com Tupã e
-anonimização local preservando histórico e grupos. Ainda exige refinamento;
-nenhuma nova implementação foi autorizada por esta consulta.
+A 1.6.0 permanece planejada exclusivamente para BL-0008: homologação do reset
+publicado na 1.5.0, solicitação, acompanhamento e cancelamento de exclusão de
+conta, callback do Tupã e anonimização local preservando histórico e grupos.
+O refinamento está pronto para implementação e aguarda aprovação explícita;
+nenhuma nova implementação foi autorizada por esta etapa documental.

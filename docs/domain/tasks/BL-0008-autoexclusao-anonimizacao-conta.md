@@ -1,0 +1,261 @@
+# Refinamento — BL-0008 — Homologar reset e implementar callback de exclusão via Tupã
+
+## Rastreabilidade
+
+- Item de backlog: [BL-0008](../backlog/items/BL-0008-autoexclusao-anonimizacao-conta.md)
+- Versão-alvo: `1.6.0`
+- Branch: `feature/BL-0008-autoexclusao-anonimizacao-conta`
+- Responsável pelo refinamento: Engenharia Jaci
+- Estado do refinamento: `pronto_para_implementacao`
+
+## Objetivo e critérios de sucesso
+
+### Objetivo
+
+Homologar o reset de senha publicado na 1.5.0 contra o Tupã 1.2.0 e concluir a
+jornada de exclusão com solicitação/acompanhamento/cancelamento, callback
+interno idempotente e anonimização local segura, preservando grupos, compras,
+histórico e funcionamento offline.
+
+### Critérios de sucesso
+
+1. O reset existente continua usando somente `POST /auth/forgot-password` e
+   `POST /auth/reset-password`, com `/reset-password?token=...`, resposta
+   genérica e token ausente de URL/log/HTML/cache antes da interação.
+2. A jornada mobile-first cria, acompanha e cancela a solicitação no Tupã,
+   informa carência/efeitos e depende de confirmação remota.
+3. `DELETE /internal/users/{user_id}` valida JWT RS256 e claims completos e é
+   atômico/idempotente, com `204`, `404` e `409` conforme o contrato.
+4. Usuário que seja único owner de qualquer grupo recebe `409` sem mutação;
+   deve transferir propriedade antes de repetir o callback.
+5. Sessões, caches e filas identificáveis são revogados/limpos sem reintroduzir
+   PII, enquanto templates, execuções, itens, valores e recorrência permanecem.
+6. Jaci 1.6.0 é homologado com Tupã 1.2.0 antes da ativação do callback.
+
+## Escopo
+
+### Incluído
+
+- Homologar regressivamente o reset da BL-0010/versão 1.5.0.
+- Integrar solicitação, consulta e cancelamento de exclusão ao fluxo do Tupã.
+- Implementar rota interna, validação JWKS/JWT, serviço/repositório transacional,
+  pseudonimização e revogação local.
+- Inventariar PII em perfil, autoria, auditoria, notificações, sessões, cache,
+  IndexedDB/service worker e filas de sincronização.
+- Preservar histórico compartilhado e separar claramente template de execução.
+- Atualizar Termos, Política de Privacidade, README e documentação de domínio.
+
+### Excluído
+
+- Reimplementar credenciais ou tokens no Jaci.
+- Alterar a saga/endpoints/claims no Tupã.
+- Excluir fisicamente compras, itens, valores ou auditoria de retenção legítima.
+- Transferir ownership automaticamente ou escolher outro owner sem ação humana.
+- Fazer a exclusão depender de WebSocket/conexão contínua.
+- Recalcular recorrências ou propagar anonimização entre templates e snapshots.
+
+## Decisões e contratos
+
+- O reset é homologação do comportamento existente, não nova fonte de senha.
+  Token permanece opaco e somente em memória no envio; URL é sanitizada antes
+  de telemetria, cache ou interação.
+- O callback não chama o Tupã de volta. `204` cobre sucesso/já anonimizado;
+  `404`, identidade inexistente/estranha ao produto; `409`, único owner em pelo
+  menos um grupo. Todos os grupos bloqueadores precisam ser resolvidos antes.
+- `409` não revoga sessão, não limpa fila e não altera PII ou membership.
+- JWT exige RS256/JWKS, expiração, issuer, audience, `type=deletion_callback`,
+  `product_id` do Jaci e `sub` igual ao usuário do path.
+- A anonimização preserva uma chave técnica não identificável para autoria e
+  histórico. Sincronização posterior não pode restaurar nome/e-mail antigos.
+- `deletion_callback_enabled` permanece falso até publicação/homologação da 1.6.0.
+
+## Riscos e regras preservadas
+
+- Regras de negócio afetadas: isolamento por grupo, ownership, colaboração,
+  offline-first, bloqueio otimista, recorrência e independência template/execução.
+- Segurança e permissões: autenticação forte no fluxo do titular; validação
+  completa do callback; sem JWT/token/PII em logs; menor privilégio.
+- LGPD: inventário e scrub explícitos, retenção legítima documentada e evidência
+  auditável sem reidentificação excessiva.
+- Isolamento por grupo: descobrir apenas memberships do usuário alvo; nenhuma
+  consulta ou alteração cruza grupos ou expõe membros.
+- Offline e sincronização: invalidar partição de identidade, caches e fila após
+  sucesso remoto; preservar fila até o desfecho e nunca restaurar PII.
+- Histórico financeiro: valores e compras compartilhadas permanecem íntegros e
+  atribuídos a identidade anonimizada, sem cascade destrutivo.
+- Recorrência: ciclos, próximas execuções e eventos não são recalculados ou duplicados.
+- Separação entre template e execução: snapshots existentes não são reescritos;
+  mudanças futuras em template continuam independentes.
+
+## Plano de implementação
+
+### Etapa 1 — Contratos e inventário
+
+#### Ticket 1.1 — Fixar comportamento antes do código
+
+##### Fatia 1.1.1 — Homologar contratos do reset
+
+- Ordem: `1`
+- Objetivo da fatia: estender testes existentes com contrato Tupã 1.2.0,
+  isolamento por produto, privacidade do token e falhas remotas.
+- Dependências: aprovação explícita deste refinamento.
+- Arquivos esperados:
+  - `tests/test_password_recovery.py`
+  - `tests/test_password_privacy.py`
+  - `tests/test_password_http.py`
+  - `tests/ui/test_password_recovery_playwright.py`
+  - `tests/js/password_cache.test.cjs`
+- Validações focadas:
+  - pytest, Node e Playwright focados no reset.
+- Documentação a atualizar:
+  - `docs/domain/user-flows.md`
+
+##### Fatia 1.1.2 — Inventariar PII e escrever contratos de exclusão
+
+- Ordem: `2`
+- Objetivo da fatia: mapear campos/vínculos e escrever testes RED de jornada,
+  JWT, ownership, anonimização, histórico, concorrência e offline.
+- Dependências: aprovação explícita deste refinamento.
+- Arquivos esperados:
+  - `tests/test_account_deletion.py`
+  - `tests/test_account_deletion_http.py`
+  - `tests/test_account_deletion_privacy.py`
+  - `tests/js/account_deletion_cache.test.cjs`
+  - `tests/ui/test_account_deletion_playwright.py`
+- Validações focadas:
+  - pytest/Node/Playwright dos cenários BL8-C06 a BL8-C18.
+- Documentação a atualizar:
+  - inventário no próprio refinamento e documentos legais afetados.
+
+### Etapa 2 — Jornada do titular
+
+#### Ticket 2.1 — Solicitar, acompanhar e cancelar no Tupã
+
+##### Fatia 2.1.1 — Implementar serviço e UI mobile-first
+
+- Ordem: `3`
+- Objetivo da fatia: integrar requests do Tupã com confirmação, status, prazo e
+  cancelamento remoto, sem prometer execução offline.
+- Dependências: fatia 1.1.2; contrato de requests do Tupã disponível.
+- Arquivos esperados:
+  - `app/services/tupa_auth_service.py`
+  - `app/routers/account.py`
+  - `app/templates/pages/profile.html`
+  - novos parciais mínimos de confirmação/status, se necessários.
+- Validações focadas:
+  - unidade, HTTP e UI; acessibilidade/mobile; falhas e repetição.
+- Documentação a atualizar:
+  - `README.md`, Termos, Política de Privacidade e fluxos.
+
+### Etapa 3 — Callback e anonimização
+
+#### Ticket 3.1 — Executar exclusão local segura
+
+##### Fatia 3.1.1 — Implementar borda autenticada e caso de uso atômico
+
+- Ordem: `4`
+- Objetivo da fatia: validar JWT, bloquear único owner, pseudonimizar e revogar
+  sessões/caches/filas em transação idempotente.
+- Dependências: fatia 1.1.2; JWKS/issuer/audience do Tupã.
+- Arquivos esperados:
+  - `app/routers/internal_users.py`
+  - `app/services/account_deletion_service.py`
+  - `app/services/access_session_service.py`
+  - `app/services/offline_cache_service.py`
+  - `app/models/user.py`
+  - `app/models/group.py`
+  - migration Alembic aditiva somente se necessária.
+- Validações focadas:
+  - integração PostgreSQL, concorrência/rollback, isolamento por grupo e Node offline.
+- Documentação a atualizar:
+  - `README.md`, regras/fluxos e documentos legais.
+
+### Etapa 4 — Homologação e release
+
+#### Ticket 4.1 — Validar Jaci 1.6.0 com Tupã 1.2.0
+
+##### Fatia 4.1.1 — Consolidar testes, manual e ativação
+
+- Ordem: `5`
+- Objetivo da fatia: validar reset, jornada e callback ponta a ponta, publicar e
+  só depois habilitar o callback no cadastro do produto.
+- Dependências: etapas anteriores; candidatos Jaci/Tupã disponíveis.
+- Arquivos esperados:
+  - item/refinamento, README, release notes/roteiro do Jaci.
+- Validações focadas:
+  - Alembic, lint, Python/Node/UI focados, roteiro offline/manual e regressão total.
+- Documentação a atualizar:
+  - matriz do Tupã e publicação Jaci 1.6.0.
+
+## Cenários TDD
+
+| Contrato | Garantia futura |
+| --- | --- |
+| BL8-C01 | Forgot-password conhecido/desconhecido tem resposta pública indistinguível. |
+| BL8-C02 | Token válido redefine apenas no Tupã e exige novo login conforme contrato existente. |
+| BL8-C03 | Token inválido, expirado, reutilizado ou de outro produto não altera estado. |
+| BL8-C04 | Token sai da URL e não aparece em logs, HTML, cache, SW ou analytics. |
+| BL8-C05 | Falha do Tupã não cria credencial/token local e permite nova tentativa. |
+| BL8-C06 | Solicitação, consulta e cancelamento exigem titular autenticado e confirmação remota. |
+| BL8-C07 | Callback sem JWT ou com assinatura/claims inválidos é recusado sem efeitos. |
+| BL8-C08 | `sub` divergente, usuário desconhecido ou outro produto retorna `404`. |
+| BL8-C09 | Callback de membro anonimiza, revoga sessões e retorna `204` atomicamente. |
+| BL8-C10 | Repetição retorna `204` sem duplicar efeitos/auditoria. |
+| BL8-C11 | Único owner de qualquer grupo retorna `409` sem mutação parcial. |
+| BL8-C12 | Após transferência em todos os grupos, o callback conclui com `204`. |
+| BL8-C13 | Falha intermediária faz rollback; concorrência converge para um estado final. |
+| BL8-C14 | Outro grupo/usuário não é observado nem alterado. |
+| BL8-C15 | Templates, execuções, itens, valores e histórico permanecem íntegros. |
+| BL8-C16 | Recorrência e próxima execução não são recalculadas/duplicadas. |
+| BL8-C17 | Cache/IndexedDB/SW/fila não restauram PII nem enviam mutação autenticada após sucesso. |
+| BL8-C18 | Callback não chama o Tupã de volta e logs não contêm token/JWT/PII. |
+
+### Contratos de etapas futuras
+
+- BL8-C01–C05 passam a GREEN na homologação/ajustes da fatia 1.1.1.
+- BL8-C06 pertence à fatia 2.1.1.
+- BL8-C07–C18 passam a GREEN na fatia 3.1.1.
+- Qualquer `xfail(strict=True)` futuro deve apontar sua fatia e ser removido
+  antes da regressão da release.
+
+## Estratégia de validação
+
+### Por fatia
+
+- Aplicar migrações quando houver mudança de banco.
+- Executar lint e apenas testes Python/Node/UI relacionados.
+- Validar manualmente fluxos críticos, mobile e conexão intermitente.
+- Atualizar documentação e regras na mesma fatia.
+
+### Validação manual
+
+1. Reset: abrir link, confirmar remoção do token, concluir e efetuar novo login.
+2. Titular: solicitar, consultar e cancelar; repetir com falhas de rede controladas.
+3. Callback: membro, repetição, outro produto e único owner antes/depois da transferência.
+4. Offline: limpar identidade após sucesso e confirmar que fila/cache não a restaura.
+
+### Regressão total
+
+Depois das cinco fatias e sem `xfail(strict=True)` pendente:
+
+- runner oficial Python/Node do Jaci com `.env.test` e paralelismo configurado;
+- suíte Playwright completa e validação manual mobile/offline.
+
+## Progresso
+
+| Etapa/ticket | Fatias concluídas | Fatias restantes | Estado |
+| --- | ---: | ---: | --- |
+| Etapa 1 — Contratos/inventário | `0/2` | `2` | Pendente de aprovação |
+| Etapa 2 — Jornada | `0/1` | `1` | Pendente de aprovação |
+| Etapa 3 — Callback | `0/1` | `1` | Pendente de aprovação |
+| Etapa 4 — Homologação | `0/1` | `1` | Pendente de aprovação |
+
+## Fechamento
+
+- Commits/PRs: ainda não iniciados.
+- Evidências por execução: nenhuma; entrega atual é documental.
+- Resultado das validações focadas: não executadas.
+- Resultado da validação manual: não executada.
+- Resultado da regressão total: não executada.
+- `xfail(strict=True)` pendentes no escopo: nenhum criado nesta etapa.
+- Documentação atualizada: item, refinamento, índice e roadmap da 1.6.0.

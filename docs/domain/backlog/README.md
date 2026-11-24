@@ -155,7 +155,7 @@ não muda de caminho nem é apagado.
 | [BL-0004](items/BL-0004-analise-gastos-dashboard-financeiro.md) | Disponibilizar análise de gastos e dashboard financeiro | `melhoria` | `N/A` | `P2` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
 | [BL-0005](items/BL-0005-inteligencia-compras.md) | Evoluir inteligência de compras | `melhoria` | `N/A` | `P2` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
 | [BL-0006](items/BL-0006-integracoes-externas.md) | Exportar compras para calendário e compartilhar listas, compras e convites | `melhoria` | `N/A` | `P3` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
-| [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) | Disponibilizar autoexclusão e anonimização de conta | `melhoria` | `N/A` | `P1` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
+| [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) | Homologar reset e implementar callback de exclusão via Tupã | `melhoria` | `N/A` | `P1` | `pronto_para_implementacao` | Engenharia Jaci | `2026-11-24` |
 | [BL-0021](items/BL-0021-api-integracoes-execucoes.md) | Expor API externa para criar e editar execuções | `melhoria` | `N/A` | `P2` | `pronto_para_implementacao` | Engenharia Jaci | `2026-11-10` |
 | [BL-0022](items/BL-0022-unificar-lista-categorias.md) | Unificar a gestão de categorias em uma única lista | `melhoria` | `N/A` | `P2` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
 | [BL-0023](items/BL-0023-priorizar-compras-status-data.md) | Priorizar compras abertas por status e data | `melhoria` | `N/A` | `P1` | `pronto_para_refinamento` | Engenharia Jaci | `2026-11-10` |
@@ -258,3 +258,13 @@ Publicação confirmada pelo usuário; BL-0010 e BL-0019 concluídas e movidas �
 visão arquivada, após aceite manual e validações aprovados. O roteiro distingue
 a tag observada do commit implantado, não informado. Próxima versão planejada:
 1.6.0, BL-0008, ainda pronto_para_refinamento; nenhum código novo iniciado.
+
+
+### Refinamento da 1.6.0 — 2026-11-24
+
+BL-0008 ampliada para homologar o reset publicado na 1.5.0 e implementar a
+jornada/callback de exclusão do Tupã. Refinamento versionado em
+`pronto_para_implementacao`, com cinco fatias e 18 contratos futuros. Único
+owner exige transferência prévia; `409` não produz mutação parcial. Nenhum
+teste executável, código, migration, template ou ativo foi iniciado; aguarda
+aprovação explícita.
