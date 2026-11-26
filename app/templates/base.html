@@ -30,6 +30,8 @@
     <!-- Jaci Theme -->
     <link href="/static/css/jaci-theme.css" rel="stylesheet">
 
+    {% block session_metadata %}{% endblock %}
+
     {% if session_guard_enabled() %}
     <meta name="jaci-session-guard" content="1">
     <meta name="jaci-offline-owner" content="{{ session_owner(request) }}">

@@ -1,16 +1,16 @@
 # Graph Report - jaci  (2026-11-26)
 
 ## Corpus Check
-- 243 files · ~228,712 words
+- 245 files · ~229,823 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2958 nodes · 6755 edges · 175 communities (164 shown, 11 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 464 edges (avg confidence: 0.72)
+- 2974 nodes · 6800 edges · 163 communities (154 shown, 9 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 471 edges (avg confidence: 0.73)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c2f0faa1`
+- Built from commit: `ad0df207`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,12 +19,12 @@
 - offline-cache.js
 - Refinamento — BL-0021 — API externa para gestão de execuções
 - Identificação e entrada
-- create_execution_from_template
+- group_service.py
 - test_pwa.py
 - template_service.py
 - categories.py
 - Identificação e entrada
-- Group
+- datetime.py
 - Refinamento — BL-0012 — Gestão documental compartilhada dos projetos VGX
 - Refinamento — BL-0020 — Bloquear renomeação de item vinculado ao template
 - Refinamento — BL-0025 — Preparar e publicar versão 1.3.0
@@ -43,7 +43,7 @@
 - 🌙 Jaci
 - privacy_policy
 - Refinamento — BL-0013 — Busca e padronização das telas de itens
-- tupa_auth_service.py
+- ValueError
 - run.py
 - docker-entrypoint.sh
 - Refinamento — BL-0014 — Resumo de orçamento fixo durante a compra
@@ -53,7 +53,7 @@
 - Bypass local AUTH_MOCK — BL-0028
 - Refinamento — BL-NNNN — Título
 - Regras de negócio críticas
-- test_user_flows.py
+- ExecutionStatus
 - Fundação PWA e Offline
 - Backlog de produção
 - BL-0010 — Disponibilizar reset de senha via login e área logada
@@ -70,7 +70,7 @@
 - Identificação e entrada
 - Identificação e entrada
 - Identificação e entrada
-- get_execution_display_name
+- home_service.py
 - Refinamento — BL-0027 — Incorporação sem categoria
 - Identificação e entrada
 - Pricipais Entidades
@@ -83,8 +83,8 @@
 - Backlog legado do Jaci
 - Edição de execuções agendadas
 - SessionExpired
-- templating.py
-- run
+- session_http.py
+- Session
 - BL-0019 — Manter sessão autenticada por oito horas de inatividade
 - Refinamento — BL-0016 — Botão flutuante para adicionar itens
 - FL-04 — Execução da Compra
@@ -92,14 +92,14 @@
 - Identificação e entrada
 - Identificação e entrada
 - FL-08 — Consulta da Agenda e Histórico
-- session_http.py
+- .dispatch
 - test_purchase_playwright.py
 - item-add-modal.js
 - Refinamento — BL-0017 — Nome da execução avulsa
 - auth.py
 - offline_queue.test.cjs
 - Identificação e entrada
-- Settings
+- config.py
 - Identificação e entrada
 - test_item_add_fab.py
 - User
@@ -110,15 +110,12 @@
 - Execution
 - test_test_environment.py
 - Refinamento — BL-0009 — Criptografia em repouso — 1.5.0
-- password_server.py
+- test_auth_pages.py
 - get_settings
 - Refinamento — BL-0001 — Rastreabilidade da operação offline
 - Identificação e entrada
 - test_postgresql_backup.py
-- package.json
 - access_session_service.py
-- ValueError
-- migrate_sqlite_to_postgres.py
 - 0002 - Backup automático do PostgreSQL
 - releases.md
 - test_coverage_runner.py
@@ -129,7 +126,7 @@
 - run_test_server.sh
 - run_tests.sh
 - run_ui_tests.sh
-- Session
+- list_notifications
 - Refinamento — BL-0019 — Sessão por oito horas de inatividade — 1.5.0
 - FL-09 — Operação Offline
 - Refinamento — BL-0008 — Homologar reset e implementar callback de exclusão via Tupã
@@ -137,50 +134,40 @@
 - test_offline_queue_node.py
 - Refinamento — BL-0010 — Recuperação e troca de senha — 1.5.0
 - Refinamento da versão 1.5.0 — Acesso à conta e continuidade da sessão
-- create_template
 - test_tupa_session_provider.py
-- account_deletion_service.py
+- anonymize
 - password_cache.test.cjs
 - FL-01 — Primeiro Acesso e Onboarding
 - execution_service.py
 - FL-03 — Geração de Execução
 - items/BL-0001-operacao-offline-cobertura-rastreabilidade.md
-- password_privacy.py
-- prune_access_sessions.py
+- PasswordLogFilter
 - repositories/__init__.py
 - offline.py
-- test_sticky_budget.py
-- get_or_create_tupa_user
-- add_item_to_template
 - routers/account.py
-- test_password_recovery.py
 - Publicação do Jaci 1.5.0
-- test_session_auth_flow.py
 - FL-02 — Criação de Template
 - routers/passwords.py
 - FL-06 — Aprendizado do Template
 - FL-10 — Home Operacional
 - account_deletion_cache.test.cjs
-- test_account_deletion_http.py
 - FL-05 — Compra Colaborativa
 - FL-07 — Gestão de Grupos
 - Fluxos Principais do Usuário — Jaci
 - offline_cache_service.py
 - test_execution_totals_regression.py
-- PasswordProvider
-- setup_ui_assets.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `User` - 164 edges
-2. `make_user()` - 142 edges
-3. `make_group()` - 134 edges
+2. `make_user()` - 146 edges
+3. `make_group()` - 136 edges
 4. `create_template()` - 101 edges
 5. `create_execution_from_template()` - 92 edges
 6. `Execution` - 80 edges
 7. `add_item_to_template()` - 65 edges
 8. `ExecutionItem` - 60 edges
 9. `get_settings()` - 59 edges
-10. `Group` - 54 edges
+10. `Group` - 56 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `test_real_login_still_requires_password()` --indirect_call--> `get_db()`  [INFERRED]
@@ -189,15 +176,15 @@
   tests/test_session_auth_flow.py → app/models/access_session.py
 - `password_environment()` --indirect_call--> `request()`  [INFERRED]
   tests/test_password_recovery.py → app/services/account_request_service.py
+- `Provider` --uses--> `SessionUnavailable`  [INFERRED]
+  tests/test_session_auth_flow.py → app/services/session_policy.py
 - `test_rate_window_expires_and_old_hashes_are_removed()` --calls--> `utc_now()`  [EXTRACTED]
   tests/test_password_recovery.py → app/services/session_policy.py
-- `test_guarded_login_uses_normal_route_and_logout_revokes_opaque_cookie()` --indirect_call--> `session_database()`  [INFERRED]
-  tests/test_guarded_login_flow.py → app/utils/session_http.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (175 total, 11 thin omitted)
+## Communities (163 total, 9 thin omitted)
 
 ### Community 0 - "Refinamento — BL-0018 — Corrigir backdrop sobre o modal de completar item"
 Cohesion: 0.09
@@ -215,29 +202,29 @@ Nodes (32): Autenticação e escopo, Cenários TDD, Contrato HTTP v1, Contratos 
 Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-0027 — Incorporar item sem categoria ao finalizar compra, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+4 more)
 
-### Community 4 - "create_execution_from_template"
-Cohesion: 0.14
-Nodes (35): add_item_to_execution(), create_execution_from_template(), finalize_execution(), Cria uma execução a partir de um template, copiando seus itens., Adiciona item à execução sem alterar o template associado., Finaliza a execução. Se discard_pending=True, remove itens não concluídos. Se…, future_flow, Contratos dos fluxos documentados e dos fluxos futuros ainda pendentes. (+27 more)
+### Community 4 - "group_service.py"
+Cohesion: 0.13
+Nodes (19): invite_member(), Convida um novo membro para o grupo via magic link. Retorna dict com success,…, Troca o grupo ativo na sessão., switch_active_group(), _build_invite_email(), _build_login_email(), _build_magic_link(), Template HTML para e-mail de convite para grupo. (+11 more)
 
 ### Community 5 - "test_pwa.py"
-Cohesion: 0.17
-Nodes (10): Serve o service worker na raiz para permitir cache offline da aplicação., Serve o manifesto PWA com o tipo de conteúdo esperado pelos navegadores., service_worker(), web_app_manifest(), png_dimensions(), Path, test_base_template_declares_global_loading_indicator(), test_base_template_declares_manifest_ios_support_and_install_action() (+2 more)
+Cohesion: 0.12
+Nodes (15): health_check(), home(), get, Request, Painel operacional do grupo ativo., Serve o service worker na raiz para permitir cache offline da aplicação., Serve o manifesto PWA com o tipo de conteúdo esperado pelos navegadores., service_worker() (+7 more)
 
 ### Community 6 - "template_service.py"
 Cohesion: 0.06
-Nodes (89): Template, TemplateItem, create_template_page(), edit_template_page(), _get_template_context(), _get_template_items_fragment(), handle_add_item(), handle_create_template() (+81 more)
+Nodes (88): TemplateLearningDismissal, Template, TemplateItem, create_template_page(), edit_template_page(), _get_template_context(), _get_template_items_fragment(), handle_add_item() (+80 more)
 
 ### Community 7 - "categories.py"
-Cohesion: 0.11
-Nodes (37): create_category_page(), delete_category_confirm_page(), edit_category_page(), handle_create_category(), handle_delete_category(), handle_edit_category(), handle_move_category(), handle_uncategorized_position() (+29 more)
+Cohesion: 0.10
+Nodes (42): Category, create_category_page(), delete_category_confirm_page(), edit_category_page(), handle_create_category(), handle_delete_category(), handle_edit_category(), handle_move_category() (+34 more)
 
 ### Community 8 - "Identificação e entrada"
 Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-0018 — Corrigir backdrop sobre o modal de completar item, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+4 more)
 
-### Community 9 - "Group"
-Cohesion: 0.13
-Nodes (16): Base, ensure_schema_compatibility(), Compatibilidade temporária para bancos SQLite anteriores ao Alembic., set_sqlite_pragma(), Sessão do navegador, sem senha nem token em claro., AuthRateLimit, Category, DeletedIdentity (+8 more)
+### Community 9 - "datetime.py"
+Cohesion: 0.11
+Nodes (22): Base, ensure_schema_compatibility(), Compatibilidade temporária para bancos SQLite anteriores ao Alembic., set_sqlite_pragma(), Sessão do navegador, sem senha nem token em claro., AuthRateLimit, DeletedIdentity, Tombstone mínimo para idempotência e bloqueio de recriação. (+14 more)
 
 ### Community 10 - "Refinamento — BL-0012 — Gestão documental compartilhada dos projetos VGX"
 Cohesion: 0.05
@@ -276,8 +263,8 @@ Cohesion: 0.06
 Nodes (34): Acompanhamento até produção, BL-0015 — Adicionar item como comprado durante execução, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+26 more)
 
 ### Community 19 - "sync_center"
-Cohesion: 0.22
-Nodes (8): get, Request, Session, Central local para visualização e resolução da fila de sincronização., sync_center(), make_request(), Request, test_sync_center_requires_authentication()
+Cohesion: 0.23
+Nodes (9): get, Request, Session, Central local para visualização e resolução da fila de sincronização., sync_center(), make_request(), Request, test_sync_center_renders_local_queue_management_shell() (+1 more)
 
 ### Community 20 - "service-worker.js"
 Cohesion: 0.18
@@ -296,8 +283,8 @@ Cohesion: 0.42
 Nodes (8): failSync(), finishSync(), formatDateTime(), render(), renderDetails(), setState(), startSync(), waitForRetry()
 
 ### Community 24 - "groups.py"
-Cohesion: 0.08
-Nodes (52): create_group_page(), group_detail(), handle_create_group(), handle_edit_group(), handle_invite(), handle_remove_member(), handle_switch_group(), list_groups() (+44 more)
+Cohesion: 0.14
+Nodes (31): create_group_page(), group_detail(), handle_create_group(), handle_edit_group(), handle_invite(), handle_remove_member(), handle_switch_group(), list_groups() (+23 more)
 
 ### Community 25 - "🌙 Jaci"
 Cohesion: 0.06
@@ -311,9 +298,9 @@ Nodes (5): privacy_policy(), get, Request, Privacy Policy page - LGPD, terms_of_
 Cohesion: 0.09
 Nodes (23): Cenários TDD, Contratos de etapas futuras, Critérios de sucesso, Escopo, Estratégia de validação, Etapa 1 — Busca local e navegação padronizada, Excluído, Fatia 1.1.1 — Criar contratos TDD e integrar a Lista (+15 more)
 
-### Community 29 - "tupa_auth_service.py"
-Cohesion: 0.15
-Nodes (32): _decode(), decode_access_token(), _error(), _hash(), logout(), Bypass Tupã para usuários locais, habilitado somente por APP_ENV=test/AUTH_MOCK., refresh(), _runtime() (+24 more)
+### Community 29 - "ValueError"
+Cohesion: 0.06
+Nodes (65): _decode(), decode_access_token(), _error(), _hash(), logout(), Bypass Tupã para usuários locais, habilitado somente por APP_ENV=test/AUTH_MOCK., refresh(), _runtime() (+57 more)
 
 ### Community 30 - "run.py"
 Cohesion: 0.50
@@ -339,9 +326,9 @@ Nodes (21): Cenários TDD, Contratos de etapas futuras, Critérios de sucesso, E
 Cohesion: 0.10
 Nodes (20): Autenticação — recuperação e troca de senha (BL-0010), Regras de negócio críticas, RN01, RN02, RN03, RN04, RN05, RN06 (+12 more)
 
-### Community 48 - "test_user_flows.py"
-Cohesion: 0.12
-Nodes (31): RecurrenceType, build_calendar_data(), calculate_next_date(), generate_next_execution(), get_executions_for_date(), get_executions_for_month(), date, datetime (+23 more)
+### Community 48 - "ExecutionStatus"
+Cohesion: 0.09
+Nodes (42): ExecutionStatus, agenda_calendar(), agenda_day(), agenda_list(), handle_reschedule(), get, post, Request (+34 more)
 
 ### Community 49 - "Fundação PWA e Offline"
 Cohesion: 0.10
@@ -384,8 +371,8 @@ Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-0007 — Replicar backups em armazenamento externo, Comportamento esperado, Comportamento observado, Decisão de encerramento, Evidências sanitizadas, Histórico, Identificação e entrada (+4 more)
 
 ### Community 59 - "BL-0008 — Homologar reset e implementar callback de exclusão via Tupã"
-Cohesion: 0.14
-Nodes (14): Acompanhamento até produção, BL-0008 — Homologar reset e implementar callback de exclusão via Tupã, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+6 more)
+Cohesion: 0.13
+Nodes (15): Acompanhamento até produção, BL-0008 — Homologar reset e implementar callback de exclusão via Tupã, Comportamento esperado, Comportamento observado, Correção durante homologação — 2026-11-26, Evidências sanitizadas, Histórico, Identificação e entrada (+7 more)
 
 ### Community 60 - "Identificação e entrada"
 Cohesion: 0.17
@@ -407,9 +394,9 @@ Nodes (12): Acompanhamento até produção, BL-0014 — Fixar resumo de orçamen
 Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-NNNN — Título curto, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+4 more)
 
-### Community 65 - "get_execution_display_name"
-Cohesion: 0.13
-Nodes (30): agenda_calendar(), agenda_day(), agenda_list(), handle_reschedule(), get, post, Request, Session (+22 more)
+### Community 65 - "home_service.py"
+Cohesion: 0.23
+Nodes (19): _as_utc(), build_home_dashboard(), get_home_alerts(), get_home_metrics(), get_priority_execution(), get_recent_history(), _local_day_start_utc(), datetime (+11 more)
 
 ### Community 66 - "Refinamento — BL-0027 — Incorporação sem categoria"
 Cohesion: 0.15
@@ -456,16 +443,16 @@ Cohesion: 0.33
 Nodes (5): Campos editáveis, Edição de execuções agendadas, Notificações e sincronização, Regras, Sincronização offline
 
 ### Community 77 - "SessionExpired"
-Cohesion: 0.17
-Nodes (13): AccessTokenExpired, Exception, Falha temporária: não equivale a revogação nem renova atividade., SessionExpired, SessionUnavailable, MockSessionProvider, ProviderUnavailable, Adaptadores da sessão local para o Tupã e para o bypass de testes. (+5 more)
+Cohesion: 0.10
+Nodes (27): AccessTokenExpired, Exception, SessionExpired, MockSessionProvider, ProviderUnavailable, Adaptadores da sessão local para o Tupã e para o bypass de testes., TupaSessionProvider, BaseHTTPMiddleware (+19 more)
 
-### Community 78 - "templating.py"
-Cohesion: 0.28
-Nodes (7): localdate_filter(), localdatetime_filter(), format_local_date(), format_local_datetime(), date, Convert UTC datetime to local timezone for display, Convert UTC datetime to local date only
+### Community 78 - "session_http.py"
+Cohesion: 0.18
+Nodes (13): localdate_filter(), localdatetime_filter(), format_local_datetime(), Convert UTC datetime to local timezone for display, csrf_value(), offline_owner(), HTTP adapter for the opt-in persisted session; no heartbeat or timer., same_origin() (+5 more)
 
-### Community 79 - "run"
-Cohesion: 0.14
-Nodes (18): Path, Executa Chromium com servidor e banco exclusivos; nunca usa servidor existente., run(), _stop(), _wait_for_server(), write_result(), publication(), fixture (+10 more)
+### Community 79 - "Session"
+Cohesion: 0.25
+Nodes (9): add_member_to_group(), get_user_groups(), Session, Atualiza configurações do grupo quando solicitado pelo criador., Atualiza o nome do grupo quando solicitado pelo criador., Adiciona usuário a um grupo. Retorna True se adicionado, False se já membro., Retorna todos os grupos do usuário., update_group_name() (+1 more)
 
 ### Community 80 - "BL-0019 — Manter sessão autenticada por oito horas de inatividade"
 Cohesion: 0.11
@@ -480,8 +467,8 @@ Cohesion: 0.33
 Nodes (6): Atores, Cenários Alternativos, FL-04 — Execução da Compra, Fluxo Principal, Objetivo, Resultado Esperado
 
 ### Community 83 - "make_user"
-Cohesion: 0.12
-Nodes (42): handle_create_execution(), Create a new execution., create_execution_standalone(), Cria uma execução avulsa sem template., make_group(), make_user(), test_local_user_logs_in_without_password_or_tupa_link(), test_member_can_be_invited_to_the_group() (+34 more)
+Cohesion: 0.06
+Nodes (143): RecurrenceType, add_item_to_execution(), complete_item(), create_execution_from_template(), create_execution_standalone(), finalize_execution(), Cria uma execução a partir de um template, copiando seus itens., Cria uma execução avulsa sem template. (+135 more)
 
 ### Community 84 - "Identificação e entrada"
 Cohesion: 0.17
@@ -495,13 +482,13 @@ Nodes (12): Acompanhamento até produção, BL-0024 — Autocompletar nomes de i
 Cohesion: 0.33
 Nodes (6): Atores, Estado e rastreabilidade, FL-08 — Consulta da Agenda e Histórico, Fluxo Principal, Objetivo, Resultado Esperado
 
-### Community 87 - "session_http.py"
-Cohesion: 0.14
-Nodes (24): _revoke_reference(), internal_return_url(), Política local de inatividade. Identidade e revogação pertencem ao provedor., clear_auth_cookies(), Remove os cookies de autenticação., csrf_value(), _current(), failure_response() (+16 more)
+### Community 87 - ".dispatch"
+Cohesion: 0.20
+Nodes (13): _revoke_reference(), internal_return_url(), clear_auth_cookies(), Remove os cookies de autenticação., _current(), failure_response(), _load(), _public() (+5 more)
 
 ### Community 88 - "test_purchase_playwright.py"
 Cohesion: 0.07
-Nodes (36): Provedor de senha sintético para contratos HTTP e Chromium isolado., browser_context_args(), only_synthetic_environment(), pinned_browser_assets(), fixture, ui_purchase(), create_local_account(), create_purchase() (+28 more)
+Nodes (37): browser_context_args(), only_synthetic_environment(), pinned_browser_assets(), fixture, ui_purchase(), create_local_account(), create_purchase(), password_account() (+29 more)
 
 ### Community 89 - "item-add-modal.js"
 Cohesion: 0.27
@@ -512,8 +499,8 @@ Cohesion: 0.09
 Nodes (21): Cenários TDD, Contratos de etapas futuras, Critérios de sucesso, Escopo, Estratégia de validação, Etapa 1 — Nome exclusivo para compra sem lista, Excluído, Fatia 1.1.1 — Contratos TDD e implementação completa (+13 more)
 
 ### Community 91 - "auth.py"
-Cohesion: 0.08
-Nodes (47): confirm_logout(), handle_setup_profile(), handle_update_profile(), login_error_page(), login_page(), login_sent_page(), logout(), password_login() (+39 more)
+Cohesion: 0.10
+Nodes (42): confirm_logout(), handle_setup_profile(), handle_update_profile(), login_error_page(), login_page(), login_sent_page(), logout(), password_login() (+34 more)
 
 ### Community 92 - "offline_queue.test.cjs"
 Cohesion: 0.19
@@ -523,9 +510,9 @@ Nodes (12): assert, browser(), fs, { IDBFactory }, path, plain(), prepared(), re
 Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-0016 — Disponibilizar botão flutuante para adicionar itens, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+4 more)
 
-### Community 94 - "Settings"
-Cohesion: 0.08
-Nodes (23): Aceita nomes usuais de ambiente além de booleanos., Usa psycopg 3 para URLs PostgreSQL fornecidas por provedores., Permite autenticação em desenvolvimento servido por HTTP., Settings, create_database_engine(), Cria engine com ajustes específicos para SQLite ou PostgreSQL., BaseSettings, Engine (+15 more)
+### Community 94 - "config.py"
+Cohesion: 0.07
+Nodes (32): Aceita nomes usuais de ambiente além de booleanos., Usa psycopg 3 para URLs PostgreSQL fornecidas por provedores., Permite autenticação em desenvolvimento servido por HTTP., Settings, create_database_engine(), Cria engine com ajustes específicos para SQLite ou PostgreSQL., BaseSettings, Engine (+24 more)
 
 ### Community 95 - "Identificação e entrada"
 Cohesion: 0.17
@@ -537,7 +524,7 @@ Nodes (12): Path, read(), test_both_modal_pages_load_the_local_cached_controller
 
 ### Community 97 - "User"
 Cohesion: 0.10
-Nodes (59): User, close_execution_page(), complete_item_form(), _completed_page(), create_execution_page(), edit_item_form(), execution_detail(), execution_items_fragment() (+51 more)
+Nodes (58): Group, User, close_execution_page(), complete_item_form(), _completed_page(), create_execution_page(), edit_item_form(), execution_detail() (+50 more)
 
 ### Community 98 - "Refinamento — BL-0011 — Cobertura, navegador e CI"
 Cohesion: 0.07
@@ -552,12 +539,12 @@ Cohesion: 0.17
 Nodes (12): Acompanhamento até produção, BL-0025 — Preparar e publicar versão 1.3.0, Comportamento esperado, Comportamento observado, Evidências sanitizadas, Histórico, Identificação e entrada, Impacto e abrangência (+4 more)
 
 ### Community 101 - "ConnectionManager"
-Cohesion: 0.16
+Cohesion: 0.14
 Nodes (11): ConnectionManager, Any, WebSocket, Gerenciador de conexões WebSocket. Agrupa conexões por execution_id para…, Aceita a conexão e registra na sala., Remove a conexão da sala., Envia mensagem para todos na sala, exceto o remetente (se informado). Formato:…, Envia mensagem para um único cliente. (+3 more)
 
 ### Community 102 - "Execution"
 Cohesion: 0.07
-Nodes (58): ExecutionStatus, Execution, ExecutionItem, Calcula o valor total do item (qtd * preço unitário)., AddExecutionItemOperation, ConflictResolutionOperation, _execution_state(), ExecutionItemOperation (+50 more)
+Nodes (51): Execution, ExecutionItem, Calcula o valor total do item (qtd * preço unitário)., AddExecutionItemOperation, ConflictResolutionOperation, _execution_state(), ExecutionItemOperation, FinalizeExecutionOperation (+43 more)
 
 ### Community 103 - "test_test_environment.py"
 Cohesion: 0.26
@@ -567,13 +554,13 @@ Nodes (13): process(), parametrize, Contratos BL-0026: ambiente isolado, mock e 
 Cohesion: 0.07
 Nodes (27): Aborto solicitado pelo usuário — 2026-11-10, Base de release definida pelo usuário, Cenários TDD após aprovação, Contrato funcional e interfaces, Decisões da 1.5.0, Entrega das três subtarefas — 2026-10-30, Etapa 1 / Ticket 1 — Três subtarefas sequenciais, Execução autorizada — 2026-10-30 (+19 more)
 
-### Community 105 - "password_server.py"
-Cohesion: 0.22
-Nodes (9): api_route, endpoint(), health(), outbox(), get, post, Request, Servidor HTTP sintético usado exclusivamente pelo runner de UI da BL-0010. (+1 more)
+### Community 105 - "test_auth_pages.py"
+Cohesion: 0.53
+Nodes (5): make_request(), Request, test_invalid_registration_renders_register_page_and_preserves_identity_fields(), test_login_page_only_contains_login_form_and_registration_link(), test_register_page_contains_registration_form_and_login_link()
 
 ### Community 106 - "get_settings"
-Cohesion: 0.14
-Nodes (27): get_settings(), consume(), datetime, Session, remove_expired(), revoke_user_sessions(), Contratos autenticados da jornada LGPD, sem credenciais na fila offline., request() (+19 more)
+Cohesion: 0.12
+Nodes (24): get_settings(), _available(), change_password(), InvalidResetLink, _limit_key(), normalize_email(), open_reset_token(), PasswordFlowError (+16 more)
 
 ### Community 107 - "Refinamento — BL-0001 — Rastreabilidade da operação offline"
 Cohesion: 0.10
@@ -587,21 +574,9 @@ Nodes (12): Acompanhamento até produção, BL-0026 — Ferramentas, ambiente de
 Cohesion: 0.24
 Nodes (18): CompletedProcess, _backup_environment(), fake_postgres_tools(), fixture, parametrize, Path, _run_backup(), test_backup_disabled_exits_without_calling_postgres_tools() (+10 more)
 
-### Community 110 - "package.json"
-Cohesion: 0.20
-Nodes (9): fake-indexeddb, devDependencies, fake-indexeddb, engines, node, name, private, scripts (+1 more)
-
 ### Community 111 - "access_session_service.py"
-Cohesion: 0.22
-Nodes (24): AccessSession, lock_session(), Lock de sessão compartilhado entre workers, antes de tocar ou rotacionar., reference_hash(), _access_deadline(), access_token_for_user(), _cipher(), cookie_grant() (+16 more)
-
-### Community 112 - "ValueError"
-Cohesion: 0.31
-Nodes (13): allowed_runtime(), Path, Guardas sem efeitos colaterais para os ambientes sintéticos do Jaci., validate_database(), validate_runtime(), Seed idempotente permitido exclusivamente no banco sintético marcado., seed(), main() (+5 more)
-
-### Community 113 - "migrate_sqlite_to_postgres.py"
-Cohesion: 0.21
-Nodes (12): load_target_database_url(), migrate_data(), normalize_postgres_target(), normalize_sqlite_source(), parse_args(), Namespace, Migra todos os dados do SQLite para PostgreSQL preservando IDs e relações., Normaliza URLs fornecidas por provedores para o driver Psycopg 3. (+4 more)
+Cohesion: 0.15
+Nodes (33): AccessSession, lock_session(), Lock de sessão compartilhado entre workers, antes de tocar ou rotacionar., reference_hash(), _access_deadline(), access_token_for_user(), _cipher(), cookie_grant() (+25 more)
 
 ### Community 114 - "0002 - Backup automático do PostgreSQL"
 Cohesion: 0.08
@@ -616,8 +591,8 @@ Cohesion: 0.53
 Nodes (5): Contratos BL-0011: relatórios úteis e piso de cobertura realmente aplicado., run_coverage(), test_coverage_floor_fails_a_passing_selection(), test_coverage_reports_are_created_for_selected_tests(), test_test_failure_is_not_hidden_by_coverage()
 
 ### Community 117 - "test_password_http.py"
-Cohesion: 0.24
-Nodes (17): test_repeated_request_returns_existing_ticket(), test_request_status_and_cancel_use_remote_state(), csrf(), login(), request_link(), test_foreign_origin_is_refused_even_with_correct_form_token(), test_foreign_product_reset_is_refused_by_the_provider(), test_invalid_reset_and_foreign_product_never_change_password() (+9 more)
+Cohesion: 0.06
+Nodes (51): api_route, fake-indexeddb, devDependencies, fake-indexeddb, engines, node, name, private (+43 more)
 
 ### Community 118 - "Planejamento de releases após a 1.3.0"
 Cohesion: 0.12
@@ -627,9 +602,9 @@ Nodes (17): Aceites manuais da 1.5.0 aprovados — 2026-11-11, Ajuste de contrat
 Cohesion: 0.12
 Nodes (16): Aborto solicitado pelo usuário — 2026-11-10, Base de release definida pelo usuário, Cenários TDD após aprovação, Contrato funcional e interfaces, Decisões da 1.5.0, Entrega das três subtarefas — 2026-10-29, Etapa 1 / Ticket 1 — Três subtarefas sequenciais, Evidência e limites (+8 more)
 
-### Community 129 - "Session"
-Cohesion: 0.11
-Nodes (21): handle_mark_all_read(), handle_mark_read(), list_notifications(), get, post, Request, Session, List notifications for the current user. (+13 more)
+### Community 129 - "list_notifications"
+Cohesion: 0.18
+Nodes (12): handle_mark_all_read(), handle_mark_read(), list_notifications(), get, post, Request, Session, List notifications for the current user. (+4 more)
 
 ### Community 130 - "Refinamento — BL-0019 — Sessão por oito horas de inatividade — 1.5.0"
 Cohesion: 0.08
@@ -641,11 +616,11 @@ Nodes (6): Atores, Estado e rastreabilidade, FL-09 — Operação Offline, Fluxo
 
 ### Community 132 - "Refinamento — BL-0008 — Homologar reset e implementar callback de exclusão via Tupã"
 Cohesion: 0.05
-Nodes (39): Cenários TDD, Contratos de etapas futuras, Critérios de sucesso, Decisões de implementação, Decisões e contratos, Entrega local e homologação pendente — 2026-11-26, Escopo, Estratégia de validação (+31 more)
+Nodes (40): Cenários TDD, Contratos de etapas futuras, Correção de regra aprovada pelo usuário — 2026-11-26, Critérios de sucesso, Decisões de implementação, Decisões e contratos, Entrega local e homologação pendente — 2026-11-26, Escopo (+32 more)
 
 ### Community 133 - "main.py"
 Cohesion: 0.08
-Nodes (41): get_db(), get_active_group(), get_current_user(), get_current_user_ws(), get_unread_notification_count(), Request, Session, Dependências reutilizáveis para injeção em rotas. (+33 more)
+Nodes (40): get_db(), get_active_group(), get_current_user(), get_current_user_ws(), get_unread_notification_count(), Request, Session, Dependências reutilizáveis para injeção em rotas. (+32 more)
 
 ### Community 135 - "Refinamento — BL-0010 — Recuperação e troca de senha — 1.5.0"
 Cohesion: 0.08
@@ -655,17 +630,13 @@ Nodes (25): Aceite manual aprovado — 2026-11-11, Ajuste visual após revisão 
 Cohesion: 0.12
 Nodes (17): Aceite das duas demandas — 2026-11-11, Atualização da dependência externa — 2026-11-11, Candidato preparado — 2026-11-11, Decisões explícitas do usuário, Dependência externa D-01 — Revogação no Tupã, Diagnóstico e fontes locais, Fechamento desta etapa documental, Implementação e aceite — 2026-11-11 (+9 more)
 
-### Community 137 - "create_template"
-Cohesion: 0.15
-Nodes (32): complete_item(), Inicia a execução (status -> in_progress)., Marca item como comprado com quantidade e valor., start_execution(), create_template(), Cria um novo template no grupo., make_execution_item_request(), make_template_item_request() (+24 more)
-
 ### Community 138 - "test_tupa_session_provider.py"
 Cohesion: 0.16
 Nodes (6): contract(), fixture, parametrize, signing_key(), test_malformed_active_response_never_authorizes(), test_service_credential_or_provider_failure_does_not_revoke_user()
 
-### Community 139 - "account_deletion_service.py"
-Cohesion: 0.18
-Nodes (17): delete_user(), Session, UUID, Borda exclusiva da saga Tupã, independente de sessão de navegador., validate_callback(), anonymize(), OwnershipConflict, Exception (+9 more)
+### Community 139 - "anonymize"
+Cohesion: 0.13
+Nodes (23): consume(), datetime, Session, remove_expired(), delete_user(), Session, UUID, Borda exclusiva da saga Tupã, independente de sessão de navegador. (+15 more)
 
 ### Community 140 - "password_cache.test.cjs"
 Cohesion: 0.17
@@ -676,8 +647,8 @@ Cohesion: 0.40
 Nodes (5): Atores, FL-01 — Primeiro Acesso e Onboarding, Fluxo Principal, Objetivo, Resultado Esperado
 
 ### Community 142 - "execution_service.py"
-Cohesion: 0.16
-Nodes (20): cancel_execution(), create_execution_from_pending(), ensure_execution_is_mutable(), generate_next_execution(), get_execution_items_grouped(), get_executions_for_group(), get_pending_items(), incomplete_item() (+12 more)
+Cohesion: 0.13
+Nodes (26): handle_start_execution(), Start a purchase (status -> in_progress)., cancel_execution(), create_execution_from_pending(), ensure_execution_is_mutable(), generate_next_execution(), get_execution_display_name(), get_executions_for_group() (+18 more)
 
 ### Community 143 - "FL-03 — Geração de Execução"
 Cohesion: 0.33
@@ -687,45 +658,21 @@ Nodes (6): Atores, FL-03 — Geração de Execução, Fluxo Automático, Fluxo M
 Cohesion: 0.26
 Nodes (4): Jaci, Operação com conexão instável, Qual problema o produto resolve?, Fluxo Crítico do Produto
 
-### Community 145 - "password_privacy.py"
-Cohesion: 0.25
-Nodes (5): install_password_log_filters(), PasswordPrivacyMiddleware, BaseHTTPMiddleware, Cabeçalhos de recuperação e remoção de queries sensíveis dos logs., _redact()
-
-### Community 146 - "prune_access_sessions.py"
-Cohesion: 0.67
-Nodes (3): prune_sessions(), main(), Remove registros de sessão além da retenção técnica, no ambiente selecionado.
+### Community 145 - "PasswordLogFilter"
+Cohesion: 0.18
+Nodes (9): install_password_log_filters(), PasswordLogFilter, PasswordPrivacyMiddleware, BaseHTTPMiddleware, Cabeçalhos de recuperação e remoção de queries sensíveis dos logs., _redact(), test_callback_subject_is_removed_from_access_logs(), test_password_urls_are_redacted_from_access_and_client_logs() (+1 more)
 
 ### Community 150 - "offline.py"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (21): SyncConflictAudit, offline_conflict_history(), offline_snapshot(), get, Session, _raise_sync_conflict(), Snapshot somente leitura dos dados essenciais para cache local., Histórico auditável de conflitos de sincronização dos grupos do usuário. (+13 more)
 
-### Community 151 - "test_sticky_budget.py"
-Cohesion: 0.24
-Nodes (5): make_request(), Request, render_items_fragment(), test_in_progress_budget_fragment_exposes_sticky_summary_contract(), test_scheduled_budget_is_not_sticky_and_missing_budget_has_no_summary()
-
-### Community 152 - "get_or_create_tupa_user"
-Cohesion: 0.23
-Nodes (11): authenticate_with_password(), get_or_create_tupa_user(), Session, Cria a identidade no Tupã e o perfil local no Jaci., Atualiza os dados pessoais do usuário., Associa uma identidade Tupã ao perfil local do Jaci., Autentica pelo adaptador selecionado e carrega o perfil local., register_with_password() (+3 more)
-
-### Community 153 - "add_item_to_template"
-Cohesion: 0.16
-Nodes (20): add_item_to_template(), Adiciona um item ao template., make_category(), fixture, Session, make_completed_execution(), parametrize, test_linked_execution_item_rejects_rename_without_partial_update() (+12 more)
-
 ### Community 154 - "routers/account.py"
-Cohesion: 0.33
-Nodes (11): Dependência que exige usuário autenticado. Levanta exceção se não autenticado., require_user(), cancel_deletion(), create_deletion(), deletion_page(), deletion_status(), page(), get (+3 more)
-
-### Community 155 - "test_password_recovery.py"
-Cohesion: 0.13
-Nodes (10): PasswordLogFilter, test_callback_subject_is_removed_from_access_logs(), password_environment(), fixture, parametrize, _reply(), test_password_policy_rejects_invalid_input_without_reflection(), test_password_urls_are_redacted_from_access_and_client_logs() (+2 more)
+Cohesion: 0.24
+Nodes (14): cancel_deletion(), create_deletion(), deletion_page(), deletion_status(), page(), get, post, Request (+6 more)
 
 ### Community 156 - "Publicação do Jaci 1.5.0"
 Cohesion: 0.25
 Nodes (8): Conferência após publicar, Configuração antes da publicação, Escopo e base, Evidências da preparação — 2026-11-11, Migrações e persistência, Procedimento de publicação, Publicação do Jaci 1.5.0, Registro de publicação — 2026-11-11
-
-### Community 157 - "test_session_auth_flow.py"
-Cohesion: 0.19
-Nodes (16): guard(), issue(), fixture, BL-0019: persistência, rotação e HTTP. Não executar sem liberação., test_access_expiring_during_validation_refreshes_once_without_ending_session(), test_cookie_reference_is_random_and_tokens_are_not_persisted_open(), test_each_request_touches_even_automatic_and_under_one_minute(), test_expired_local_session_never_refreshes_or_resurrects() (+8 more)
 
 ### Community 158 - "FL-02 — Criação de Template"
 Cohesion: 0.40
@@ -747,10 +694,6 @@ Nodes (7): Exclusão de conta (BL-0008 — aguardando homologação), FL-10 — 
 Cohesion: 0.33
 Nodes (4): assert, fs, test, vm
 
-### Community 165 - "test_account_deletion_http.py"
-Cohesion: 0.29
-Nodes (9): callback_settings(), callback_token(), fixture, parametrize, test_account_journey_requires_csrf(), test_callback_owner_conflict_and_missing_auth(), test_callback_rejects_invalid_claims(), test_completed_callback_cleans_profile_and_blocks_old_session() (+1 more)
-
 ### Community 166 - "FL-05 — Compra Colaborativa"
 Cohesion: 0.40
 Nodes (5): Atores, FL-05 — Compra Colaborativa, Fluxo Principal, Objetivo, Resultado Esperado
@@ -768,28 +711,28 @@ Cohesion: 0.39
 Nodes (7): build_offline_snapshot(), _enum_value(), _iso(), Any, datetime, Session, Monta dados essenciais somente leitura para consulta offline.
 
 ### Community 172 - "test_execution_totals_regression.py"
-Cohesion: 0.38
-Nodes (6): make_request(), Request, test_add_item_route_persists_purchase_before_totals_and_broadcast(), test_execution_add_item_htmx_error_stays_in_modal_without_mutation(), test_item_mutation_fragment_refreshes_sidebar_with_current_total(), test_total_spent_matches_sum_of_visible_item_totals()
+Cohesion: 0.50
+Nodes (4): make_request(), Request, test_add_item_route_persists_purchase_before_totals_and_broadcast(), test_execution_add_item_htmx_error_stays_in_modal_without_mutation()
 
 ## Knowledge Gaps
-- **927 isolated node(s):** `navigationUpdate`, `ACTIVE_CACHES`, `name`, `test`, `node` (+922 more)
+- **928 isolated node(s):** `navigationUpdate`, `ACTIVE_CACHES`, `name`, `test`, `node` (+923 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `Session`, `create_execution_from_template`, `main.py`, `template_service.py`, `categories.py`, `Group`, `account_deletion_service.py`, `execution_service.py`, `sync_center`, `offline.py`, `groups.py`, `get_or_create_tupa_user`, `routers/account.py`, `test_password_recovery.py`, `tupa_auth_service.py`, `routers/passwords.py`, `test_account_deletion_http.py`, `offline_cache_service.py`, `test_user_flows.py`, `get_execution_display_name`, `make_user`, `session_http.py`, `test_purchase_playwright.py`, `auth.py`, `Execution`, `access_session_service.py`, `ValueError`, `test_password_http.py`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `get_settings()` connect `get_settings` to `main.py`, `test_purchase_playwright.py`, `Group`, `account_deletion_service.py`, `SessionExpired`, `templating.py`, `access_session_service.py`, `ValueError`, `tupa_auth_service.py`, `prune_access_sessions.py`, `session_http.py`, `groups.py`, `auth.py`, `get_or_create_tupa_user`, `Settings`, `routers/passwords.py`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `list_notifications`, `group_service.py`, `test_pwa.py`, `main.py`, `categories.py`, `template_service.py`, `datetime.py`, `anonymize`, `execution_service.py`, `sync_center`, `offline.py`, `groups.py`, `ValueError`, `routers/passwords.py`, `offline_cache_service.py`, `ExecutionStatus`, `session_http.py`, `Session`, `make_user`, `test_purchase_playwright.py`, `auth.py`, `Execution`, `get_settings`, `access_session_service.py`, `test_password_http.py`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `get_settings()` connect `get_settings` to `group_service.py`, `main.py`, `test_purchase_playwright.py`, `datetime.py`, `anonymize`, `SessionExpired`, `session_http.py`, `access_session_service.py`, `groups.py`, `routers/account.py`, `auth.py`, `ValueError`, `config.py`, `routers/passwords.py`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Are the 10 inferred relationships involving `User` (e.g. with `Base` and `AddExecutionItemOperation`) actually correct?**
   _`User` has 10 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 139 inferred relationships involving `make_user()` (e.g. with `test_deleted_subject_cannot_be_recreated()` and `test_explicit_transfer_unblocks_deletion()`) actually correct?**
-  _`make_user()` has 139 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 131 inferred relationships involving `make_group()` (e.g. with `test_explicit_transfer_unblocks_deletion()` and `test_financial_history_is_unchanged()`) actually correct?**
-  _`make_group()` has 131 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 143 inferred relationships involving `make_user()` (e.g. with `test_callback_owner_conflict_and_missing_auth()` and `test_shared_owner_cannot_request_even_by_direct_post()`) actually correct?**
+  _`make_user()` has 143 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 133 inferred relationships involving `make_group()` (e.g. with `test_explicit_transfer_unblocks_deletion()` and `test_financial_history_is_unchanged()`) actually correct?**
+  _`make_group()` has 133 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `navigationUpdate`, `ACTIVE_CACHES`, `name` to the rest of the system?**
-  _927 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _928 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Refinamento — BL-0018 — Corrigir backdrop sobre o modal de completar item` be split into smaller, more focused modules?**
   _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._

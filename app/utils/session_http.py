@@ -132,7 +132,6 @@ def _public(path):
 
 def failure_response(request, code, status=401):
     if code == 'account_deleted':
-        from fastapi.responses import HTMLResponse
         from app.utils.security import clear_auth_cookies
         import re
         owner = request.cookies.get('jaci_offline_owner', '')
@@ -140,11 +139,11 @@ def failure_response(request, code, status=401):
         headers = {'Cache-Control':'no-store', 'X-Jaci-Account-Deleted':'1',
                    'X-Session-Login':'/auth/login', 'X-Jaci-Session-Guard':'1'}
         if request.method == 'GET' and 'application/json' not in request.headers.get('accept', ''):
-            response = HTMLResponse('<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
-                + '<meta name="jaci-deleted-owner" content="'+owner+'">'
-                + '<title>Conta excluída — Jaci</title><p>Sua conta foi excluída.</p>'
-                + '<a href="/auth/login">Voltar para entrar</a>'
-                + '<script src="/static/js/account-deletion.js"></script></html>', status_code=401, headers=headers)
+            from app.templating import templates
+            response = templates.TemplateResponse(
+                request, 'pages/account_deleted.html',
+                {'user':None, 'deleted_owner':owner}, status_code=401, headers=headers,
+            )
         else:
             response = JSONResponse({'detail':{'code':'account_deleted', 'message':'Conta excluída.'}},
                                     status_code=401, headers=headers)

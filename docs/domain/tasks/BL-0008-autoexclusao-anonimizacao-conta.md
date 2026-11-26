@@ -396,3 +396,17 @@ regressão de senha. PostgreSQL descartável: migração 0009, downgrade/upgrade
 oito callbacks concorrentes excluindo grupo individual aprovados. Nenhuma
 migração foi executada no banco do usuário. Artifacts UI:
 reports/playwright/a66644b9fdad4a81afcde128f82e457e.
+
+### Página de conta excluída no padrão visual — 2026-11-26
+
+Correção solicitada pelo usuário durante a homologação, na própria BL-0008.
+Substituído HTML literal do middleware por pages/account_deleted.html, herdando
+base.html, CSS/Bootstrap, logo, card responsivo e retorno ao login com pergunta
+em texto menor/link verde. Navbar e painel offline omitidos como nas telas de
+acesso. Um bloco de metadados anterior aos scripts mantém a limpeza da partição
+confirmada, sem alterar o status 401, no-store ou os contratos JSON.
+
+Validação focal: 33 testes de conta/privacidade/acesso/sessão aprovados (2,32s),
+cinco cenários de navegador aprovados (6,14s), templates/diff válidos e grafo
+atualizado por AST. Sem nova migração, alteração de ambiente ou deploy.
+Estado continua em_validacao; homologação real/aceite e publicação pendentes.
