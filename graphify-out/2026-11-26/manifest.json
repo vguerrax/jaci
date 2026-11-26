@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "app/services/group_service.py": {
-    "mtime": 1795697981.2580006,
-    "ast_hash": "b8c2c54ec070eb14d011eb5efe81bf13",
+    "mtime": 1795698210.837548,
+    "ast_hash": "01812ca40e8574d2b02f2890f3461243",
     "semantic_hash": ""
   },
   "app/services/home_service.py": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795555168.738411,
-    "ast_hash": "8686b315492580ad4e45f83de09b3ce9",
+    "mtime": 1795698155.3776705,
+    "ast_hash": "32c6164644202bd0d4c2abc9d72ab10e",
     "semantic_hash": ""
   },
   "app/static/offline.html": {
@@ -670,8 +670,8 @@
     "semantic_hash": ""
   },
   "docs/domain/backlog/README.md": {
-    "mtime": 1795697608.0081317,
-    "ast_hash": "2985db7739527ac59b14b1b45091f511",
+    "mtime": 1795698155.3773656,
+    "ast_hash": "7c93f50c1796a39171bd9546ee9e3ac2",
     "semantic_hash": ""
   },
   "docs/domain/backlog/TEMPLATE.md": {
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "docs/domain/backlog/items/BL-0008-autoexclusao-anonimizacao-conta.md": {
-    "mtime": 1795697608.0079134,
-    "ast_hash": "f1cea3b8182e8962d2f3df14f2839af8",
+    "mtime": 1795698155.3770452,
+    "ast_hash": "b8adf28f199cc3831a90677411b7079f",
     "semantic_hash": ""
   },
   "docs/domain/backlog/items/BL-0009-criptografia-repouso.md": {
@@ -805,8 +805,8 @@
     "semantic_hash": ""
   },
   "docs/domain/user-flows.md": {
-    "mtime": 1795555168.775411,
-    "ast_hash": "688aa4cb91a759874f53d18b90a7cb06",
+    "mtime": 1795698155.3780694,
+    "ast_hash": "bcea8ffe2441b9b3486047fad06a2742",
     "semantic_hash": ""
   },
   "docs/operations/postgresql-backups.md": {
@@ -825,8 +825,8 @@
     "semantic_hash": ""
   },
   "tests/README.md": {
-    "mtime": 1795555168.869411,
-    "ast_hash": "157b584e723adb7685851ef511db91f5",
+    "mtime": 1795698155.377896,
+    "ast_hash": "8abd0de59f0076bcfda987eea1efef5d",
     "semantic_hash": ""
   },
   "app/static/img/apple-touch-icon.png": {
@@ -1425,13 +1425,13 @@
     "semantic_hash": ""
   },
   "app/services/account_deletion_service.py": {
-    "mtime": 1795697956.4426787,
-    "ast_hash": "4513d9ac69b8fb252420d42ff7f2e669",
+    "mtime": 1795698210.837674,
+    "ast_hash": "dc57ac63383bdc5ba10c39ce74aba09c",
     "semantic_hash": ""
   },
   "app/services/account_request_service.py": {
-    "mtime": 1795698013.4814918,
-    "ast_hash": "7b4155698c3c87f031a2c08d5b36beca",
+    "mtime": 1795698091.3112826,
+    "ast_hash": "dc3bd706a0bc55e31721bd52c1dc0d95",
     "semantic_hash": ""
   },
   "app/static/js/account-deletion.js": {
@@ -1450,8 +1450,8 @@
     "semantic_hash": ""
   },
   "tests/test_account_deletion.py": {
-    "mtime": 1795698057.5924459,
-    "ast_hash": "bf3b1b607d59cd269d5cdc549873b6bd",
+    "mtime": 1795698091.311163,
+    "ast_hash": "68decac2d16250ccb24119178499716c",
     "semantic_hash": ""
   },
   "tests/test_account_deletion_http.py": {
@@ -1480,8 +1480,8 @@
     "semantic_hash": ""
   },
   "docs/domain/tasks/BL-0008-autoexclusao-anonimizacao-conta.md": {
-    "mtime": 1795697785.6727273,
-    "ast_hash": "208ec882d1ea94199851d3e6e72425ac",
+    "mtime": 1795698210.840287,
+    "ast_hash": "e4f75323a5cd31a8c5c16fdd4321d194",
     "semantic_hash": ""
   }
 }

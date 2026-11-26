@@ -9,9 +9,14 @@
 A exclusão remove seus dados pessoais e acesso ao Jaci. Compras e valores compartilhados permanecem com autoria anonimizada.</p>
 <p>Solicitar e cancelar exige conexão. Até a conclusão, suas pendências permanecem disponíveis.
 Após a exclusão, dados locais dessa conta serão removidos quando o dispositivo receber a confirmação do servidor.</p>
-{% if owned_groups %}
-<div class="alert alert-warning">Você ainda é proprietário de grupos. Transfira a propriedade antes da exclusão; ela será bloqueada enquanto isso não for resolvido.
-<ul>{% for group in owned_groups %}<li><a href="/groups/{{ group.id }}">{{ group.name }}</a></li>{% endfor %}</ul></div>
+{% if blocked_groups %}
+<div class="alert alert-warning">Transfira a propriedade destes grupos com outros membros antes de solicitar a exclusão da conta.
+<ul>{% for group in blocked_groups %}<li><a href="/groups/{{ group.id }}">{{ group.name }}</a></li>{% endfor %}</ul></div>
+{% endif %}
+{% if single_groups %}
+<div class="alert alert-warning"><strong>Estes grupos serão excluídos junto com sua conta, pois só você participa deles:</strong>
+<ul>{% for group in single_groups %}<li>{{ group.name }}</li>{% endfor %}</ul>
+<p>O grupo deixará de estar disponível. O histórico de compras será preservado nos registros internos.</p></div>
 {% endif %}
 {% if ticket %}
 <p role="status">Estado: {{ {'open':'Aberta', 'in_progress':'Em processamento', 'waiting':'Aguardando', 'resolved':'Resolvida', 'closed':'Encerrada'}.get(ticket.status, 'Consulte o suporte') }}</p>
@@ -25,9 +30,14 @@ Após a exclusão, dados locais dessa conta serão removidos quando o dispositiv
 {% endfor %}</ul>{% endif %}
 <form method="post" action="/auth/account/deletion">
 {% include 'components/session_csrf.html' %}
+{% if single_groups %}
+<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="confirm-groups"
+name="group_confirmation" value="{{ group_confirmation }}" required>
+<label class="form-check-label" for="confirm-groups">Estou ciente de que os grupos listados serão excluídos junto com minha conta.</label></div>
+{% endif %}
 <label class="form-label" for="deletion-confirmation">Digite EXCLUIR para solicitar a exclusão da conta</label>
 <input class="form-control mb-3" id="deletion-confirmation" name="confirmation" autocomplete="off" required>
-<button class="btn btn-danger" type="submit" {% if error %}disabled{% endif %}>Solicitar exclusão</button>
+<button class="btn btn-danger" type="submit" {% if error or blocked_groups %}disabled{% endif %}>Solicitar exclusão</button>
 </form>
 {% endif %}
 <p class="text-help mt-3"><a class="text-night" href="/auth/profile">Voltar ao perfil</a></p>

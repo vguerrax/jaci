@@ -63,6 +63,8 @@ def ensure_schema_compatibility() -> None:
     user_columns = {column["name"] for column in inspector.get_columns("users")}
 
     with engine.begin() as connection:
+        if "deleted_at" not in group_columns:
+            connection.execute(text("ALTER TABLE groups ADD COLUMN deleted_at TIMESTAMP"))
         if "tupa_user_id" not in user_columns:
             connection.execute(text("ALTER TABLE users ADD COLUMN tupa_user_id VARCHAR(36)"))
             connection.execute(

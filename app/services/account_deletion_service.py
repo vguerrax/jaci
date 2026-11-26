@@ -29,10 +29,16 @@ def anonymize(db, subject):
         if db.get(DeletedIdentity, key):
             db.rollback()
             return 204
-        groups = db.scalars(select(Group).where(Group.owner_id == user_id)
-                            .order_by(Group.id).with_for_update()).all()
-        if groups:
+        # Locks de todos os grupos envolvidos antes de reavaliar memberships.
+        group_ids = select(group_members.c.group_id).where(group_members.c.user_id == user_id)
+        db.scalars(select(Group).where((Group.id.in_(group_ids)) | (Group.owner_id == user_id))
+                   .order_by(Group.id).with_for_update()).all()
+        from app.services.account_deletion_policy import group_impact
+        single, blocked = group_impact(db, user_id)
+        if blocked:
             raise OwnershipConflict()
+        for group in single:
+            group.deleted_at = utc_now()
         member_groups = list(db.scalars(select(group_members.c.group_id).where(group_members.c.user_id == user_id)))
         db.execute(delete(group_members).where(group_members.c.user_id == user_id))
         db.execute(delete(Notification).where(Notification.user_id == user_id))

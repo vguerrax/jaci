@@ -576,8 +576,9 @@ sessão em produção conforme o roteiro; o padrão permanece desativado.
 Perfil → Gerenciar exclusão da conta permite solicitar, consultar e cancelar
 no Tupã (carência de 30 dias). Requer sessão protegida e Tupã 1.2.0. O callback
 DELETE /internal/users/{UUID-Tupã} valida JWT RS256 emitido pela saga, não token
-de serviço. Proprietário deve transferir seus grupos explicitamente para membro
-ativo na página do grupo; enquanto possuir qualquer grupo, exclusão retorna 409.
+de serviço. Proprietário de grupo com outros membros deve transferir a propriedade antes
+de solicitar a exclusão. Grupos individuais são listados para aceite e excluídos
+logicamente junto com a conta, preservando o histórico.
 Histórico de compras permanece com identidade anonimizada. Após sucesso,
 reconexão confirmada remove a partição local da conta; a solicitação não apaga fila.
 Migração 20261126_0008 é aplicada na inicialização; não foi aplicada a seus bancos.

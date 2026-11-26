@@ -71,7 +71,7 @@ legais e aguardar processamento manual.
 | Risco ao histórico financeiro | Alto — valores, itens e execuções compartilhados devem permanecer íntegros e atribuídos a uma identidade anonimizada, sem exclusão em cascata ou perda da rastreabilidade legítima |
 | Risco à recorrência | Médio — anonimização e mudança de propriedade não podem recalcular ciclos, duplicar próximas execuções nem deixar processamento futuro dependente de uma conta desativada |
 | Risco à separação template/execução | Médio — a anonimização não pode propagar mudanças entre templates e execuções nem remover snapshots e vínculos históricos existentes |
-| Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia quando o usuário for único owner de grupo |
+| Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia em grupo com outros membros; aviso/aceite e exclusão lógica dos grupos individuais |
 | Duplicidades | Nenhuma identificada no Jaci; a saga e o contrato de exclusão já entregues pelo Tupã são dependências externas, não uma duplicidade desta adaptação local |
 | Responsável pela próxima etapa | Engenharia Jaci |
 | Próximo passo | Homologar com Tupã 1.2.0, obter aceite manual e liberar integração/publicação; callback de produção permanece desabilitado |
@@ -117,3 +117,12 @@ Etapas 1–3 implementadas (4/5 fatias); etapa 4 com automação local preparada
 aguarda serviço real, aceite e publicação. Núcleo em c2f0faa; complementos e
 resultados finais no refinamento e commit desta entrega. Estado em_validacao.
 Sem integração automática, mudança de ambiente real ou ativação do callback.
+
+
+### Correção durante homologação — 2026-11-26
+
+Usuário rejeitou o bloqueio de exclusão para grupo individual. Nova regra:
+excluir logicamente esse grupo com a conta, após aviso e aceite no formulário.
+Proprietário de grupo com outros membros deve transferir antes de solicitar;
+backend bloqueia o POST e reavalia no callback. Histórico financeiro preservado.
+Correção na própria BL-0008, mesma branch, sem ativação ou migração remota.

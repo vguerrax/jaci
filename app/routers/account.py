@@ -1,10 +1,8 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select
 from app.database import get_db
 from app.dependencies import require_user
-from app.models import Group
 from app.templating import templates
 from app.services import account_request_service as service
 from app.services.password_service import PasswordFlowError
@@ -20,9 +18,11 @@ async def page(request, db, user, *, error=None, status=200, ticket=None):
             tickets = await service.request(db, user, grant.session_id if grant else None)
         except PasswordFlowError as exc:
             error, status = str(exc), exc.status_code
-    groups = db.scalars(select(Group).where(Group.owner_id == user.id)).all()
+    from app.services.account_deletion_policy import group_impact, confirmation_value
+    single, blocked = group_impact(db, user.id)
     return templates.TemplateResponse(request, 'pages/account_deletion.html',
-        {'user':user, 'tickets':tickets, 'ticket':ticket, 'owned_groups':groups, 'error':error},
+        {'user':user, 'tickets':tickets, 'ticket':ticket, 'single_groups':single, 'blocked_groups':blocked,
+         'group_confirmation':confirmation_value(user.id, single), 'error':error},
         status_code=status, headers={'Cache-Control':'no-store', 'Referrer-Policy':'no-referrer'})
 
 
@@ -33,12 +33,13 @@ async def deletion_page(request: Request, db=Depends(get_db), user=Depends(requi
 
 @router.post('/deletion')
 async def create_deletion(request: Request, confirmation: str = Form(''),
+                          group_confirmation: str = Form(''),
                           db=Depends(get_db), user=Depends(require_user)):
     if confirmation != 'EXCLUIR':
         return await page(request, db, user, error='Digite EXCLUIR para confirmar.', status=400)
     try:
         grant = getattr(request.state, 'auth_session', None)
-        ticket = await service.request(db, user, grant.session_id if grant else None, create=True)
+        ticket = await service.request(db, user, grant.session_id if grant else None, create=True, group_confirmation=group_confirmation)
         return RedirectResponse('/auth/account/deletion/'+str(UUID(ticket['id'])), status_code=303)
     except PasswordFlowError as exc:
         return await page(request, db, user, error=str(exc), status=exc.status_code)

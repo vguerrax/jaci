@@ -5,7 +5,15 @@ from app.services import tupa_auth_service as tupa, access_session_service as se
 from app.services.password_service import PasswordFlowError
 
 
-async def request(db, user, reference, *, ticket_id=None, create=False, cancel=False):
+async def request(db, user, reference, *, ticket_id=None, create=False, cancel=False, group_confirmation=""):
+    if create:
+        import hmac
+        from app.services.account_deletion_policy import group_impact, confirmation_value
+        single, blocked = group_impact(db, user.id)
+        if blocked:
+            raise PasswordFlowError("Transfira a propriedade dos grupos com outros membros antes de solicitar a exclusão.", 409)
+        if single and not hmac.compare_digest(group_confirmation, confirmation_value(user.id, single)):
+            raise PasswordFlowError("Confira e confirme os grupos que serão excluídos junto com sua conta.", 409)
     settings = get_settings()
     if settings.auth_mock:
         raise PasswordFlowError('Operação indisponível na autenticação simulada.', 501)

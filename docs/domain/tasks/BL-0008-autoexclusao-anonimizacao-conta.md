@@ -26,8 +26,9 @@ histórico e funcionamento offline.
    informa carência/efeitos e depende de confirmação remota.
 3. `DELETE /internal/users/{user_id}` valida JWT RS256 e claims completos e é
    atômico/idempotente, com `204`, `404` e `409` conforme o contrato.
-4. Usuário que seja único owner de qualquer grupo recebe `409` sem mutação;
-   deve transferir propriedade antes de repetir o callback.
+4. Proprietário de grupo com outros membros recebe `409` sem mutação e não
+   pode solicitar exclusão antes da transferência. Grupos individuais são
+   excluídos logicamente junto com a conta, com aviso e aceite prévios.
 5. Sessões, caches e filas identificáveis são revogados/limpos sem reintroduzir
    PII, enquanto templates, execuções, itens, valores e recorrência permanecem.
 6. Jaci 1.6.0 é homologado com Tupã 1.2.0 antes da ativação do callback.
@@ -60,8 +61,8 @@ histórico e funcionamento offline.
   Token permanece opaco e somente em memória no envio; URL é sanitizada antes
   de telemetria, cache ou interação.
 - O callback não chama o Tupã de volta. `204` cobre sucesso/já anonimizado;
-  `404`, identidade inexistente/estranha ao produto; `409`, único owner em pelo
-  menos um grupo. Todos os grupos bloqueadores precisam ser resolvidos antes.
+  `404`, identidade inexistente/estranha ao produto; `409`, proprietário de grupo
+  com outros membros. Todos os grupos bloqueadores precisam ser resolvidos antes.
 - `409` não revoga sessão, não limpa fila e não altera PII ou membership.
 - JWT exige RS256/JWKS, expiração, issuer, audience, `type=deletion_callback`,
   `product_id` do Jaci e `sub` igual ao usuário do path.
@@ -201,7 +202,7 @@ histórico e funcionamento offline.
 | BL8-C08 | `sub` divergente, usuário desconhecido ou outro produto retorna `404`. |
 | BL8-C09 | Callback de membro anonimiza, revoga sessões e retorna `204` atomicamente. |
 | BL8-C10 | Repetição retorna `204` sem duplicar efeitos/auditoria. |
-| BL8-C11 | Único owner de qualquer grupo retorna `409` sem mutação parcial. |
+| BL8-C11 | Proprietário de grupo compartilhado recebe `409`, inclusive antes da solicitação; grupo individual é excluído com aviso/aceite. |
 | BL8-C12 | Após transferência em todos os grupos, o callback conclui com `204`. |
 | BL8-C13 | Falha intermediária faz rollback; concorrência converge para um estado final. |
 | BL8-C14 | Outro grupo/usuário não é observado nem alterado. |
@@ -363,3 +364,35 @@ Etapas 1/2/3 entregues: 2/2, 1/1, 1/1; etapa 4: 0/1 para homologação real/acei
 Não foram alterados .env.test/.env.production, serviços Oracle, banco do usuário,
 Tupã ou configuração de produto. A migração deverá ser aplicada na inicialização
 do ambiente selecionado pelo operador. Não houve integração à develop/main.
+
+
+## Correção de regra aprovada pelo usuário — 2026-11-26
+
+Subtarefa da própria BL-0008, na mesma branch/worktree, solicitada durante a
+homologação. Substitui a proibição anterior de excluir qualquer proprietário:
+
+1. Grupo em que apenas o solicitante participa é excluído junto com a conta.
+   Antes de confirmar a solicitação, listar os grupos e exigir checkbox explícito.
+2. Se a pessoa possui grupo com outros membros, bloquear a solicitação no servidor
+   antes de qualquer criação no Tupã e desabilitar o botão; orientar transferência.
+3. Revalidar no POST e no callback. Alteração dos grupos individuais após abrir o
+   formulário exige revisar/aceitar novamente a lista (HMAC por usuário/IDs/nomes).
+   Callback de grupo que passou a ter outros membros retorna 409 sem efeitos.
+4. Exclusão do grupo é lógica, via groups.deleted_at (migração 20261126_0009),
+   removendo membership e acesso e recusando novos convites/vínculos. Nenhum
+   cascade apaga compras, snapshots ou valores. Grupos compartilhados permanecem.
+5. Locks do grupo serializam novas memberships com callback. A operação completa
+   continua atômica: um grupo compartilhado bloqueador impede qualquer exclusão
+   parcial dos grupos individuais. Transferência é sempre explícita.
+
+Não há nova demanda ou gate. A regra anterior registrada nas evidências históricas
+fica superada por esta decisão. Não executamos migração ou retry no ambiente do
+usuário; atualizar a imagem e aplicar a nova migração antes de repetir a saga.
+
+Validação da correção: 406 testes Python aprovados, dois xfail FL-08, cobertura
+67,94% (42,38s). Cinco cenários Chromium aprovados (6,11s), incluindo aceite
+explícito do grupo individual, bloqueio compartilhado antes da solicitação e
+regressão de senha. PostgreSQL descartável: migração 0009, downgrade/upgrade e
+oito callbacks concorrentes excluindo grupo individual aprovados. Nenhuma
+migração foi executada no banco do usuário. Artifacts UI:
+reports/playwright/a66644b9fdad4a81afcde128f82e457e.

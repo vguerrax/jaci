@@ -9,7 +9,8 @@ def test_owner_blocks_without_partial_changes(db, make_user, make_group):
     user = make_user('private@example.com')
     user.tupa_user_id = str(uuid.uuid4())
     db.commit()
-    group = make_group(owner=user)
+    member = make_user('member@example.com')
+    group = make_group(owner=user, members=[member])
     with pytest.raises(OwnershipConflict):
         anonymize(db, user.tupa_user_id)
     db.refresh(user)
@@ -106,3 +107,31 @@ def test_financial_history_is_unchanged(db, make_user, make_group):
     db.refresh(item);db.refresh(execution)
     assert before == {column.name:getattr(item,column.name) for column in item.__table__.columns}
     assert execution.created_by == user.id and execution.budget == 150
+
+
+def test_single_member_group_is_deleted_with_account(db, make_user, make_group):
+    from app.services.account_deletion_service import anonymize
+    user = make_user('single@example.com')
+    subject = str(uuid.uuid4())
+    user.tupa_user_id = subject
+    db.commit()
+    group = make_group(owner=user)
+    assert anonymize(db, subject) == 204
+    db.refresh(group)
+    assert group.deleted_at is not None
+    assert group.members == []
+
+
+def test_mixed_groups_roll_back_single_group_when_shared_owner_blocks(db, make_user, make_group):
+    from app.services.account_deletion_service import anonymize, OwnershipConflict
+    user = make_user('single@example.com')
+    member = make_user('member@example.com')
+    subject = str(uuid.uuid4())
+    user.tupa_user_id = subject
+    db.commit()
+    single = make_group(name='Single', owner=user)
+    make_group(name='Shared', owner=user, members=[member])
+    with pytest.raises(OwnershipConflict):
+        anonymize(db, subject)
+    db.refresh(single)
+    assert single.deleted_at is None and user.is_active
