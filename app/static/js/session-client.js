@@ -21,6 +21,12 @@
         return;
     }
 
+    if (owner && localStorage.getItem('jaci-deleted-account-' + owner)) {
+        document.documentElement.hidden = true;
+        window.JaciClearDeletedAccount?.(owner);
+        location.replace('/auth/login');
+        return;
+    }
     let paused = false;
     function requireLogin(target) {
         if (paused || !owner) return;
@@ -45,6 +51,11 @@
     };
 
     window.addEventListener('storage', event => {
+        if (event.key === 'jaci-deleted-account-' + owner && event.newValue) {
+            window.JaciClearDeletedAccount?.(owner);
+            document.documentElement.hidden = true;
+            location.replace('/auth/login');
+        }
         if (event.key === activeOwnerKey && event.newValue !== owner) {
             requireLogin();
             window.JaciExecutionSync?.disconnect();
@@ -64,6 +75,9 @@
         if (response.ok && url.pathname === '/api/offline/snapshot') {
             csrf = response.headers.get('X-Jaci-CSRF') || csrf;
         }
+        if (response.headers.get('X-Jaci-Account-Deleted') === '1') {
+            await window.JaciClearDeletedAccount?.(owner);
+        }
         if (response.status === 401 && response.headers.has('X-Session-Login')) {
             requireLogin(response.headers.get('X-Session-Login'));
         }
@@ -79,6 +93,9 @@
         if (csrf) event.detail.headers['X-CSRF-Token'] = csrf;
     });
     document.addEventListener('htmx:beforeSwap', event => {
+        if (event.detail.xhr.getResponseHeader('X-Jaci-Account-Deleted') === '1') {
+            window.JaciClearDeletedAccount?.(owner);
+        }
         const target = event.detail.xhr.getResponseHeader('X-Session-Login');
         if (event.detail.xhr.status === 403 && event.detail.xhr.getResponseHeader('X-Jaci-Account-Changed')) {
             requireLogin();

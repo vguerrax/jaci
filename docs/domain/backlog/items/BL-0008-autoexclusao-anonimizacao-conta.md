@@ -8,14 +8,14 @@
 | Título | Homologar reset e implementar callback de exclusão via Tupã |
 | Versão-alvo | `1.6.0` |
 | Tipo | `melhoria` |
-| Estado | `pronto_para_implementacao` |
+| Estado | `em_validacao` |
 | Severidade | `N/A` |
 | Prioridade | `P1` |
 | Data de entrada | `2026-07-24` |
 | Origem | Limitação do MVP registrada nos Termos de Uso e na Política de Privacidade |
 | Ambiente/versão | Estado de `develop` em `2026-07-24` |
 | Responsável | Engenharia Jaci |
-| Atualizado em | `2026-11-24` |
+| Atualizado em | `2026-11-26` |
 
 ### Comportamento observado
 
@@ -71,10 +71,10 @@ legais e aguardar processamento manual.
 | Risco ao histórico financeiro | Alto — valores, itens e execuções compartilhados devem permanecer íntegros e atribuídos a uma identidade anonimizada, sem exclusão em cascata ou perda da rastreabilidade legítima |
 | Risco à recorrência | Médio — anonimização e mudança de propriedade não podem recalcular ciclos, duplicar próximas execuções nem deixar processamento futuro dependente de uma conta desativada |
 | Risco à separação template/execução | Médio — a anonimização não pode propagar mudanças entre templates e execuções nem remover snapshots e vínculos históricos existentes |
-| Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia quando o usuário for único owner de grupo |
+| Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia em grupo com outros membros; aviso/aceite e exclusão lógica dos grupos individuais |
 | Duplicidades | Nenhuma identificada no Jaci; a saga e o contrato de exclusão já entregues pelo Tupã são dependências externas, não uma duplicidade desta adaptação local |
 | Responsável pela próxima etapa | Engenharia Jaci |
-| Próximo passo | Apresentar o refinamento versionado e aguardar aprovação explícita antes de criar testes executáveis, código, migrations, templates ou ativos |
+| Próximo passo | Homologar com Tupã 1.2.0, obter aceite manual e liberar integração/publicação; callback de produção permanece desabilitado |
 
 ## Acompanhamento até produção
 
@@ -102,3 +102,27 @@ legais e aguardar processamento manual.
 | `2026-11-10` | Usuário/Codex | Versão-alvo 1.7.0 → 1.6.0 | Roadmap refeito após aborto da BL-0007/BL-0009; escopo remanescente antecipado em uma versão, estados e gates preservados |
 | `2026-11-24` | Usuário/Codex | Escopo ampliado para homologação do reset e callback; `pronto_para_refinamento` → `em_refinamento` | Dependências externas do Tupã 1.2.0 e solicitação de uma task combinada por consumidor |
 | `2026-11-24` | Codex | `em_refinamento` → `pronto_para_implementacao` | Jornada, ownership, contratos de reset/callback, fatias, TDD futuro e validações definidos; nenhum artefato executável criado |
+
+
+## Implementação autorizada — 2026-11-26
+
+Usuário aprovou o refinamento 42c95c0 e solicitou implementação. Branch pai
+feature/BL-0008-autoexclusao-anonimizacao-conta, mesma worktree, base develop
+42c95c0. Não integrar ou ativar callback em ambiente real sem liberação.
+
+
+## Implementação local entregue — 2026-11-26
+
+Etapas 1–3 implementadas (4/5 fatias); etapa 4 com automação local preparada,
+aguarda serviço real, aceite e publicação. Núcleo em c2f0faa; complementos e
+resultados finais no refinamento e commit desta entrega. Estado em_validacao.
+Sem integração automática, mudança de ambiente real ou ativação do callback.
+
+
+### Correção durante homologação — 2026-11-26
+
+Usuário rejeitou o bloqueio de exclusão para grupo individual. Nova regra:
+excluir logicamente esse grupo com a conta, após aviso e aceite no formulário.
+Proprietário de grupo com outros membros deve transferir antes de solicitar;
+backend bloqueia o POST e reavalia no callback. Histórico financeiro preservado.
+Correção na própria BL-0008, mesma branch, sem ativação ou migração remota.

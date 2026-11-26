@@ -56,7 +56,7 @@ def same_origin(request):
     origin = request.headers.get('origin') or request.headers.get('referer')
     if not origin:
         return True  # O CSRF continua obrigatório em formulários sem Referer.
-    if origin == 'null' and request.url.path in _PASSWORD_PATHS:
+    if origin == 'null' and (request.url.path in _PASSWORD_PATHS or request.url.path.startswith('/auth/account/')):
         # O no-referrer pode produzir Origin:null em formulário HTML.
         # Essas rotas exigem CSRF assinado antes de executar a ação.
         return True
@@ -131,6 +131,26 @@ def _public(path):
 
 
 def failure_response(request, code, status=401):
+    if code == 'account_deleted':
+        from app.utils.security import clear_auth_cookies
+        import re
+        owner = request.cookies.get('jaci_offline_owner', '')
+        owner = owner if re.fullmatch('[a-f0-9]{64}', owner) else ''
+        headers = {'Cache-Control':'no-store', 'X-Jaci-Account-Deleted':'1',
+                   'X-Session-Login':'/auth/login', 'X-Jaci-Session-Guard':'1'}
+        if request.method == 'GET' and 'application/json' not in request.headers.get('accept', ''):
+            from app.templating import templates
+            response = templates.TemplateResponse(
+                request, 'pages/account_deleted.html',
+                {'user':None, 'deleted_owner':owner}, status_code=401, headers=headers,
+            )
+        else:
+            response = JSONResponse({'detail':{'code':'account_deleted', 'message':'Conta excluída.'}},
+                                    status_code=401, headers=headers)
+        clear_auth_cookies(response)
+        # Cookie de partição permite limpar abas ainda abertas ao próximo acesso.
+        return response
+
     path = request.url.path
     query = request.url.query
     return_to = internal_return_url(f'{path}?{query}' if query else path)
@@ -164,11 +184,14 @@ def failure_response(request, code, status=401):
 
 class SessionMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
+        if request.url.path.startswith("/internal/users/"):
+            return await call_next(request)  # Autenticação própria RS256, sem cookie/CSRF.
         guarded = guard_enabled()
         password_form = request.url.path in _PASSWORD_PATHS or (
             request.url.path == '/auth/profile' and request.method in {'GET', 'HEAD'}
         )
-        if not guarded and not password_form:
+        account_form = request.url.path.startswith("/auth/account/")
+        if not guarded and not password_form and not account_form:
             return await call_next(request)
         request.state.auth_session=None
         if request.url.path in _FORM_COOKIE_PATHS:

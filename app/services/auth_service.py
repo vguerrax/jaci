@@ -28,13 +28,18 @@ def get_user_from_claims(db: Session, payload: dict) -> User | None:
         return db.scalar(select(User).where(User.id == user_id, User.is_active.is_(True)))
     if payload.get("iss") == "jaci-test":
         return None
-    return db.scalar(select(User).where(User.tupa_user_id == str(subject)))
+    return db.scalar(select(User).where(User.tupa_user_id == str(subject), User.is_active.is_(True)))
 
 
 def get_or_create_tupa_user(
     db: Session, tupa_user_id: str, email: str
 ) -> User:
     """Associa uma identidade Tupã ao perfil local do Jaci."""
+    from app.models.deleted_identity import DeletedIdentity
+    from app.services.account_deletion_service import subject_hash
+    from app.services.session_policy import SessionExpired
+    if db.get(DeletedIdentity, subject_hash(tupa_user_id)):
+        raise SessionExpired("account_deleted")
     email = email.lower().strip()
     user = db.scalar(select(User).where(User.tupa_user_id == tupa_user_id))
     if user:

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from cryptography.fernet import Fernet, InvalidToken
-from sqlalchemy import and_, delete, or_, update
+from sqlalchemy import and_, delete, or_, update, select
 
 from app.config import get_settings
 from app.models.access_session import AccessSession
@@ -92,6 +92,11 @@ def issue_session(db, user, tokens, *, now=None):
     provider = provider_for(settings)
     if not user.is_active:
         raise SessionExpired('inactive_user')
+    locked_user = db.scalar(select(User).where(User.id == user.id).with_for_update()
+                            .execution_options(populate_existing=True))
+    if locked_user is None or not locked_user.is_active:
+        db.rollback()
+        raise SessionExpired('account_deleted')
     value = _tokens(tokens)
     subject = str(user.id) if provider.name == 'mock' else str(user.tupa_user_id or '')
     product = 'jaci-test' if provider.name == 'mock' else settings.tupa_product_id
@@ -129,6 +134,8 @@ def load_session(db, reference, *, touch=True, allow_refresh=True, now=None):
         db.rollback()
         raise SessionExpired()
     try:
+        if row.reason == "account_deleted":
+            raise SessionExpired("account_deleted")
         if (not is_active(row.last_activity_at,row.revoked_at,checked)
                 or as_utc(row.authenticated_at)>as_utc(row.last_activity_at)
                 or as_utc(row.expires_at)!=deadline(row.last_activity_at)):

@@ -33,7 +33,7 @@ test('activation removes only sensitive requests from retained caches', async ()
         async keys() { return [...entries.values()]; },
         async delete(request) { return entries.delete(request.url); },
     };
-    const names = ['jaci-pages-v34-owner-synthetic', 'jaci-session-state'];
+    const names = ['jaci-pages-v35-owner-synthetic', 'jaci-session-state'];
     let claimed = false;
     const context = vm.createContext({
         self: {
