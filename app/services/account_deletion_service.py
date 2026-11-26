@@ -25,7 +25,7 @@ def anonymize(db, subject):
     try:
         db.scalars(select(AccessSession).where(AccessSession.user_id == user_id)
                    .order_by(AccessSession.id_hash).with_for_update()).all()
-        user = db.scalar(select(User).where(User.id == user_id).with_for_update())
+        user = db.scalar(select(User).where(User.id == user_id).with_for_update().execution_options(populate_existing=True))
         if db.get(DeletedIdentity, key):
             db.rollback()
             return 204
@@ -33,8 +33,15 @@ def anonymize(db, subject):
                             .order_by(Group.id).with_for_update()).all()
         if groups:
             raise OwnershipConflict()
+        member_groups = list(db.scalars(select(group_members.c.group_id).where(group_members.c.user_id == user_id)))
         db.execute(delete(group_members).where(group_members.c.user_id == user_id))
         db.execute(delete(Notification).where(Notification.user_id == user_id))
+        # Notificações geradas incluem o ator como prefixo, antes da ação.
+        for notification in db.scalars(select(Notification).where(Notification.group_id.in_(member_groups))):
+            for identity in (user.name, user.email):
+                if identity and any(notification.message.startswith(identity + action) for action in (' iniciou a compra ', ' finalizou ', ' alterou a compra ')):
+                    notification.message = 'Usuário removido' + notification.message[len(identity):]
+                    break
         # Auditoria mantém ocorrência/entidade/resolução, elimina snapshots livres.
         db.execute(update(SyncConflictAudit).where(SyncConflictAudit.user_id == user_id).values(
             local_state={}, remote_state=None, message='Dados pessoais removidos.'))

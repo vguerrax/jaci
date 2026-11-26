@@ -474,3 +474,13 @@ mantém a sessão e permite corrigir. Após alteração válida, todos os dispos
 precisam entrar novamente. Compras e pendências da mesma conta são preservadas;
 outra identidade não recebe a fila. Recuperação e troca exigem conexão e nunca
 guardam senhas na fila offline. AUTH_MOCK apresenta a indisponibilidade da operação.
+
+
+## Exclusão de conta (BL-0008 — aguardando homologação)
+
+Perfil → Gerenciar exclusão da conta → confirmar EXCLUIR → acompanhar o prazo
+no Tupã. Solicitação aberta pode ser cancelada com confirmação remota. Todos
+os grupos sob propriedade devem ser transferidos explicitamente antes da
+conclusão. Callback válido anonimiza conta, encerra acesso e preserva compras.
+A partição offline é removida quando o dispositivo recebe confirmação de exclusão;
+falha de rede, solicitação pendente ou conflito de propriedade não apagam fila.

@@ -6,7 +6,7 @@
 - Versão-alvo: `1.6.0`
 - Branch: `feature/BL-0008-autoexclusao-anonimizacao-conta`
 - Responsável pelo refinamento: Engenharia Jaci
-- Estado do refinamento: `em_implementacao`
+- Estado do refinamento: `em_validacao`
 
 ## Objetivo e critérios de sucesso
 
@@ -245,10 +245,10 @@ Depois das cinco fatias e sem `xfail(strict=True)` pendente:
 
 | Etapa/ticket | Fatias concluídas | Fatias restantes | Estado |
 | --- | ---: | ---: | --- |
-| Etapa 1 — Contratos/inventário | `0/2` | `2` | Pendente de aprovação |
-| Etapa 2 — Jornada | `0/1` | `1` | Pendente de aprovação |
-| Etapa 3 — Callback | `0/1` | `1` | Pendente de aprovação |
-| Etapa 4 — Homologação | `0/1` | `1` | Pendente de aprovação |
+| Etapa 1 — Contratos/inventário | `2/2` | `0` | Contratos locais e inventário implementados |
+| Etapa 2 — Jornada | `1/1` | `0` | Solicitação/consulta/cancelamento e UI implementados |
+| Etapa 3 — Callback | `1/1` | `0` | JWT, atomicidade, idempotência, fila e propriedade implementados |
+| Etapa 4 — Homologação | `0/1` | `1` | Automação local pronta; serviço real, aceite e publicação pendentes |
 
 ## Fechamento
 
@@ -281,3 +281,85 @@ Contratos RED executados antes do núcleo: ausência dos módulos/rotas confirma
 Primeira rodada GREEN: 39 testes de exclusão e reset/privacidade aprovados.
 Etapa 1: 2/2 contratos locais; jornada e callback ainda em implementação.
 Homologação com serviço Tupã 1.2.0 real e aceite manual continuam posteriores.
+
+
+## Entrega local e homologação pendente — 2026-11-26
+
+Primeiro commit c2f0faa registra contratos e núcleo. Implementação complementar
+fica no commit que acompanha esta evidência. Branch pai preservada na mesma
+worktree; nenhum merge/push/deploy ou ambiente real alterado.
+
+### Decisões de implementação
+
+- Migração aditiva 20261126_0008: deleted_identities com hash por produto/UUID,
+  ID local e instante. Perfil recebe endereço aleatório invalid.example, nome
+  Usuário removido e estado inativo; vínculo Tupã e credenciais são removidos.
+  O marcador impede recriação por login antigo e permite 204 repetido.
+- Callback RS256/JWKS valida issuer, audience, sub/path, product_id, ticket_id,
+  jti, type e prazo de até cinco minutos. Não usa sessão de navegador nem CSRF,
+  não retorna detalhe interno, não chama Tupã e redige UUID do access log.
+- Locks de sessões/usuário/grupos e uma transação protegem a anonimização.
+  Qualquer ownership bloqueia com 409 sem mutação; o modelo tem um owner por
+  grupo. Transferência explícita para membro ativo na página do grupo resolve
+  o bloqueio; nunca escolhemos proprietário automaticamente nesse fluxo.
+- Memberships e notificações do titular são removidos. Mensagens de notificações
+  nos seus grupos que começam com o ator são minimizadas; auditoria do titular
+  conserva ocorrência/entidade/resolução, remove snapshots e mensagem livre.
+  Textos livres de compras não são varridos por substring: exigem análise do
+  operador se contiverem PII voluntária. Valores/snapshots/ciclos não são alterados.
+- Sessões recebem motivo account_deleted e perdem tokens/subject em claro.
+  Cookie opaco remanescente apenas identifica a revogação na próxima resposta.
+  HTTP confirma exclusão por cabeçalho/página; navegador remove somente a
+  partição dessa conta (IndexedDB, caches e contadores), comunica às abas por
+  storage e bloqueia sincronização. Um dispositivo offline não pode receber
+  apagamento remoto antes de voltar ao servidor. 409 não limpa a fila.
+- Worker v35 não guarda páginas de conta nem callbacks; scripts reutilizam
+  renderização e Bootstrap existentes. AUTH_MOCK não chama contratos LGPD;
+  jornada/transferência exigem guard ativo. Requests usam exclusivamente Bearer
+  do titular; IDs e produto cliente não escolhem outra identidade.
+- Criação repetida consulta solicitações anteriores e reutiliza ticket ativo;
+  timeout de resultado incerto oferece consulta, nunca replay automático.
+
+### Validações já executadas
+
+Contratos RED antes da implementação. Focais iniciais: 39 aprovados (callback,
+reset, privacidade); rodada focada de exclusão: 15 aprovados. PostgreSQL 15
+local descartável: cadeia de migrações até 0008, downgrade/upgrade e oito
+callbacks concorrentes aprovados. SQLite legado passa pela adoção técnica.
+UI sintética: recuperação, troca/perfil/fila, desktop sem JS e solicitação/
+cancelamento aprovados. Resultados finais de regressão registrados abaixo.
+Não há xfail novo da BL-0008; os dois FL-08 permanecem fora do escopo.
+
+### Pendências externas da etapa 4
+
+Homologar com Tupã 1.2.0 publicado e URL do produto correta, com dados de teste
+explicitamente destinados à exclusão. Validar reset, solicitação/cancelamento,
+JWT real da saga, 409 antes/204 depois da transferência, dois dispositivos e
+fila/cache. Aceite manual do usuário, integração e publicação Jaci 1.6.0 ainda
+pendentes. Não habilitar deletion_callback_enabled no produto até esse aceite.
+A autorização de código não autoriza excluir contas reais nem alterar Caddy,
+Tupã ou arquivos de ambiente por iniciativa do agente.
+
+### Resultados finais da automação local — 2026-11-26
+
+Regressão: 402 aprovados, dois xfail FL-08, cobertura 67,70%, 42,44s.
+UI de senha/jornada: quatro cenários aprovados, 5,77s, artifacts sintéticos em
+reports/playwright/1be90dc55c3e45c38256c1ae71fa8416. PostgreSQL: oito callbacks
+concorrentes, criação/downgrade/upgrade da migração aprovados. AST Python,
+Jinja, sintaxe JavaScript e diff sem erros. Não foram criados testes apenas para
+literais de implementação; o novo contrato financeiro compara snapshot inteiro.
+Uma execução da suíte de compras foi iniciada equivocadamente com guard ativo:
+quatro falhas por contratos legados de API/storage. Reexecutada em modos separados
+(guard focal e suíte legada sem guard), sem mudar o comportamento esperado desses
+contratos. Os resultados dessa correção de invocação constam no fechamento abaixo.
+
+Fechamento: guard focal 2 aprovados (2,19s); compras legadas 10 aprovados,
+6 skips de modos separados (12,47s), artifacts 582be95526674c4d999cf330fb776b10 e
+d7956a3c9c914dcaad6fd1385aa477af. Somados aos quatro cenários novos/reset,
+16 cenários UI aprovados. Ajustes posteriores à regressão se limitaram a
+refresh de estado sob lock e prefixos de notificações, com focais reexecutados.
+Etapas 1/2/3 entregues: 2/2, 1/1, 1/1; etapa 4: 0/1 para homologação real/aceite.
+
+Não foram alterados .env.test/.env.production, serviços Oracle, banco do usuário,
+Tupã ou configuração de produto. A migração deverá ser aplicada na inicialização
+do ambiente selecionado pelo operador. Não houve integração à develop/main.

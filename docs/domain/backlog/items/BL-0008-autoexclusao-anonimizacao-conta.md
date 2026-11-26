@@ -8,14 +8,14 @@
 | Título | Homologar reset e implementar callback de exclusão via Tupã |
 | Versão-alvo | `1.6.0` |
 | Tipo | `melhoria` |
-| Estado | `em_implementacao` |
+| Estado | `em_validacao` |
 | Severidade | `N/A` |
 | Prioridade | `P1` |
 | Data de entrada | `2026-07-24` |
 | Origem | Limitação do MVP registrada nos Termos de Uso e na Política de Privacidade |
 | Ambiente/versão | Estado de `develop` em `2026-07-24` |
 | Responsável | Engenharia Jaci |
-| Atualizado em | `2026-11-24` |
+| Atualizado em | `2026-11-26` |
 
 ### Comportamento observado
 
@@ -74,7 +74,7 @@ legais e aguardar processamento manual.
 | Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia quando o usuário for único owner de grupo |
 | Duplicidades | Nenhuma identificada no Jaci; a saga e o contrato de exclusão já entregues pelo Tupã são dependências externas, não uma duplicidade desta adaptação local |
 | Responsável pela próxima etapa | Engenharia Jaci |
-| Próximo passo | Apresentar o refinamento versionado e aguardar aprovação explícita antes de criar testes executáveis, código, migrations, templates ou ativos |
+| Próximo passo | Homologar com Tupã 1.2.0, obter aceite manual e liberar integração/publicação; callback de produção permanece desabilitado |
 
 ## Acompanhamento até produção
 
@@ -109,3 +109,11 @@ legais e aguardar processamento manual.
 Usuário aprovou o refinamento 42c95c0 e solicitou implementação. Branch pai
 feature/BL-0008-autoexclusao-anonimizacao-conta, mesma worktree, base develop
 42c95c0. Não integrar ou ativar callback em ambiente real sem liberação.
+
+
+## Implementação local entregue — 2026-11-26
+
+Etapas 1–3 implementadas (4/5 fatias); etapa 4 com automação local preparada,
+aguarda serviço real, aceite e publicação. Núcleo em c2f0faa; complementos e
+resultados finais no refinamento e commit desta entrega. Estado em_validacao.
+Sem integração automática, mudança de ambiente real ou ativação do callback.

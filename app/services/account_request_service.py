@@ -15,8 +15,16 @@ async def request(db, user, reference, *, ticket_id=None, create=False, cancel=F
     headers = {'Authorization':'Bearer '+access}
     try:
         if create:
-            return await tupa._request('POST', '/requests', headers=headers,
+            existing = await request(db, user, reference)
+            active = next((entry for entry in existing if entry.get('status') in {'open','in_progress','waiting'}), None)
+            if active:
+                return await request(db, user, reference, ticket_id=active['id'])
+            result = await tupa._request('POST', '/requests', headers=headers,
                 json={'product_id':settings.tupa_product_id, 'type':'account_deletion'})
+            UUID(result['id'])
+            if result.get('user_id') != user.tupa_user_id or result.get('product_id') != settings.tupa_product_id:
+                raise ValueError()
+            return result
         if ticket_id:
             ticket_id = str(UUID(ticket_id))
             ticket = await tupa._request('GET', '/requests/'+ticket_id, headers=headers)
@@ -41,5 +49,5 @@ async def request(db, user, reference, *, ticket_id=None, create=False, cancel=F
     except tupa.TupaError as exc:
         status = exc.status_code if exc.status_code in {400, 404} else 503
         raise PasswordFlowError('Não foi possível confirmar a operação no Tupã. Consulte o estado antes de repetir.', status) from None
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, TypeError, AttributeError, KeyError):
         raise PasswordFlowError('Resposta inválida do serviço de conta.', 503) from None

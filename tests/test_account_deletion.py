@@ -49,3 +49,60 @@ def test_deleted_subject_cannot_be_recreated(db, make_user):
     anonymize(db, subject)
     with pytest.raises(SessionExpired):
         get_or_create_tupa_user(db, subject, 'private@example.com')
+
+
+def test_explicit_transfer_unblocks_deletion(db, make_user, make_group):
+    from app.services.group_service import transfer_ownership
+    from app.services.account_deletion_service import anonymize
+    user = make_user('owner@example.com')
+    member = make_user('member@example.com')
+    foreign = make_user('foreign@example.com')
+    subject = str(uuid.uuid4())
+    user.tupa_user_id = subject
+    db.commit()
+    group = make_group(owner=user, members=[member])
+    assert not transfer_ownership(db, group.id, user, foreign.id)
+    assert transfer_ownership(db, group.id, user, member.id)
+    assert anonymize(db, subject) == 204
+    assert group.owner_id == member.id
+
+
+def test_failure_rolls_back_all_changes(db, make_user, monkeypatch):
+    from app.services.account_deletion_service import anonymize
+    user = make_user('private@example.com')
+    subject = str(uuid.uuid4())
+    user.tupa_user_id = subject
+    db.commit()
+    original = db.commit
+    def failure():
+        raise RuntimeError('synthetic failure')
+    monkeypatch.setattr(db, 'commit', failure)
+    with pytest.raises(RuntimeError):
+        anonymize(db, subject)
+    monkeypatch.setattr(db, 'commit', original)
+    db.refresh(user)
+    assert user.email == 'private@example.com' and user.is_active
+    assert user.tupa_user_id == subject
+
+
+def test_financial_history_is_unchanged(db, make_user, make_group):
+    from datetime import datetime, timezone
+    from app.models import Execution, ExecutionItem
+    from app.services.account_deletion_service import anonymize
+    owner = make_user('owner@example.com')
+    user = make_user('private@example.com')
+    subject = str(uuid.uuid4())
+    user.tupa_user_id = subject
+    db.commit()
+    group = make_group(owner=owner, members=[user])
+    execution = Execution(group_id=group.id, created_by=user.id, is_standalone=True,
+                          scheduled_date=datetime.now(timezone.utc), status='finished', budget=150)
+    db.add(execution);db.flush()
+    item = ExecutionItem(execution_id=execution.id, name='Arroz', planned_quantity=2,
+                         purchased_quantity=2, unit_price=12.5, is_completed=True, version=3)
+    db.add(item);db.commit()
+    before = {column.name:getattr(item,column.name) for column in item.__table__.columns}
+    anonymize(db, subject)
+    db.refresh(item);db.refresh(execution)
+    assert before == {column.name:getattr(item,column.name) for column in item.__table__.columns}
+    assert execution.created_by == user.id and execution.budget == 150

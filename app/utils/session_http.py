@@ -131,6 +131,27 @@ def _public(path):
 
 
 def failure_response(request, code, status=401):
+    if code == 'account_deleted':
+        from fastapi.responses import HTMLResponse
+        from app.utils.security import clear_auth_cookies
+        import re
+        owner = request.cookies.get('jaci_offline_owner', '')
+        owner = owner if re.fullmatch('[a-f0-9]{64}', owner) else ''
+        headers = {'Cache-Control':'no-store', 'X-Jaci-Account-Deleted':'1',
+                   'X-Session-Login':'/auth/login', 'X-Jaci-Session-Guard':'1'}
+        if request.method == 'GET' and 'application/json' not in request.headers.get('accept', ''):
+            response = HTMLResponse('<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
+                + '<meta name="jaci-deleted-owner" content="'+owner+'">'
+                + '<title>Conta excluída — Jaci</title><p>Sua conta foi excluída.</p>'
+                + '<a href="/auth/login">Voltar para entrar</a>'
+                + '<script src="/static/js/account-deletion.js"></script></html>', status_code=401, headers=headers)
+        else:
+            response = JSONResponse({'detail':{'code':'account_deleted', 'message':'Conta excluída.'}},
+                                    status_code=401, headers=headers)
+        clear_auth_cookies(response)
+        # Cookie de partição permite limpar abas ainda abertas ao próximo acesso.
+        return response
+
     path = request.url.path
     query = request.url.query
     return_to = internal_return_url(f'{path}?{query}' if query else path)

@@ -321,3 +321,19 @@ async def handle_switch_group(
         max_age=60 * 60 * 24 * 30,
     )
     return response
+
+
+@router.post('/{group_id}/transfer-owner')
+async def transfer_group_owner(request: Request, group_id: int, target_id: int = Form(...),
+                               db: Session = Depends(get_db), user=Depends(get_current_user)):
+    from app.services.group_service import transfer_ownership
+    from app.utils.session_http import guard_enabled
+    if not guard_enabled():
+        from fastapi import HTTPException
+        raise HTTPException(503, "Ative a sessão protegida para transferir propriedade.")
+    from fastapi import HTTPException
+    if not user:
+        raise HTTPException(401, 'Autenticação necessária.')
+    if not transfer_ownership(db, group_id, user, target_id):
+        raise HTTPException(403, 'Transferência não autorizada. Escolha um membro ativo do grupo.')
+    return RedirectResponse('/groups/'+str(group_id), status_code=303)

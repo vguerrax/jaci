@@ -11,6 +11,8 @@ from tests.test_password_recovery import password_environment
 @pytest.fixture(autouse=True)
 def callback_settings(password_environment, monkeypatch):
     from app.routers import internal_users
+    from app.services import account_request_service
+    monkeypatch.setattr(account_request_service, "get_settings", lambda: password_environment[0])
     monkeypatch.setattr(internal_users, "get_settings", lambda: password_environment[0])
 
 
@@ -44,3 +46,53 @@ def test_account_journey_requires_csrf(password_client):
     login(client)
     response = client.post('/auth/account/deletion', data={'confirmation':'EXCLUIR'})
     assert response.status_code == 403
+
+
+def test_request_status_and_cancel_use_remote_state(password_client):
+    client, provider, _, _ = password_client
+    login(client)
+    page = client.get('/auth/account/deletion')
+    assert page.status_code == 200
+    response = client.post('/auth/account/deletion', data={'_csrf':csrf(page), 'confirmation':'EXCLUIR'})
+    assert response.status_code == 200 and 'Aberta' in response.text
+    ticket_id = next(iter(provider.tickets))
+    response = client.post('/auth/account/deletion/'+ticket_id+'/cancel', data={'_csrf':csrf(response)})
+    assert response.status_code == 200 and 'Solicitação cancelada' in response.text
+    assert provider.tickets[ticket_id]['status'] == 'closed'
+
+
+def test_completed_callback_cleans_profile_and_blocks_old_session(password_client, db):
+    from app.models import Group
+    client, provider, user, _ = password_client
+    login(client)
+    group = db.query(Group).filter_by(owner_id=user.id).one()
+    from app.models import User
+    other = User(email='other@example.com', is_active=True)
+    db.add(other)
+    db.flush()
+    group.owner_id = other.id
+    db.commit()
+    headers = {'Authorization':'Bearer '+callback_token()}
+    assert client.delete('/internal/users/'+OWNER_SUBJECT, headers=headers).status_code == 204
+    assert client.delete('/internal/users/'+OWNER_SUBJECT, headers=headers).status_code == 204
+    response = client.get('/auth/profile')
+    assert response.status_code == 401
+    assert response.headers['X-Jaci-Account-Deleted'] == '1'
+    assert 'Sua conta foi excluída' in response.text
+    assert client.get('/auth/profile', follow_redirects=False).status_code == 303
+
+
+def test_repeated_request_returns_existing_ticket(password_client):
+    client, provider, _, _ = password_client
+    login(client)
+    for _ in range(2):
+        page = client.get('/auth/account/deletion')
+        assert client.post('/auth/account/deletion', data={'_csrf':csrf(page),'confirmation':'EXCLUIR'}).status_code == 200
+    assert len(provider.tickets) == 1
+
+
+def test_unknown_or_different_subject_is_404(password_client):
+    client, _, _, _ = password_client
+    response = client.delete('/internal/users/'+str(uuid.uuid4()),
+        headers={'Authorization':'Bearer '+callback_token()})
+    assert response.status_code == 404

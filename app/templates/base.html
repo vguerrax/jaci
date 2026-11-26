@@ -34,6 +34,7 @@
     <meta name="jaci-session-guard" content="1">
     <meta name="jaci-offline-owner" content="{{ session_owner(request) }}">
     <meta name="jaci-csrf" content="{{ session_csrf(request) }}">
+    <script src="/static/js/account-deletion.js"></script>
     <script src="/static/js/session-client.js"></script>
     {% elif jwt_token %}
     <meta name="jwt-token" content="{{ jwt_token }}">
