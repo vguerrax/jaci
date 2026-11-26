@@ -1,3 +1,4 @@
+from app.models.deleted_identity import DeletedIdentity
 from app.models.access_session import AccessSession
 from app.models.auth_rate_limit import AuthRateLimit
 from app.models.enums import ExecutionStatus, RecurrenceType

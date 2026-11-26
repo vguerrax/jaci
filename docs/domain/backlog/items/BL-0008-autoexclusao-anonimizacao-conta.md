@@ -8,7 +8,7 @@
 | Título | Homologar reset e implementar callback de exclusão via Tupã |
 | Versão-alvo | `1.6.0` |
 | Tipo | `melhoria` |
-| Estado | `pronto_para_implementacao` |
+| Estado | `em_implementacao` |
 | Severidade | `N/A` |
 | Prioridade | `P1` |
 | Data de entrada | `2026-07-24` |
@@ -102,3 +102,10 @@ legais e aguardar processamento manual.
 | `2026-11-10` | Usuário/Codex | Versão-alvo 1.7.0 → 1.6.0 | Roadmap refeito após aborto da BL-0007/BL-0009; escopo remanescente antecipado em uma versão, estados e gates preservados |
 | `2026-11-24` | Usuário/Codex | Escopo ampliado para homologação do reset e callback; `pronto_para_refinamento` → `em_refinamento` | Dependências externas do Tupã 1.2.0 e solicitação de uma task combinada por consumidor |
 | `2026-11-24` | Codex | `em_refinamento` → `pronto_para_implementacao` | Jornada, ownership, contratos de reset/callback, fatias, TDD futuro e validações definidos; nenhum artefato executável criado |
+
+
+## Implementação autorizada — 2026-11-26
+
+Usuário aprovou o refinamento 42c95c0 e solicitou implementação. Branch pai
+feature/BL-0008-autoexclusao-anonimizacao-conta, mesma worktree, base develop
+42c95c0. Não integrar ou ativar callback em ambiente real sem liberação.

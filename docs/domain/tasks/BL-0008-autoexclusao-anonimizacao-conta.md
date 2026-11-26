@@ -6,7 +6,7 @@
 - Versão-alvo: `1.6.0`
 - Branch: `feature/BL-0008-autoexclusao-anonimizacao-conta`
 - Responsável pelo refinamento: Engenharia Jaci
-- Estado do refinamento: `pronto_para_implementacao`
+- Estado do refinamento: `em_implementacao`
 
 ## Objetivo e critérios de sucesso
 
@@ -259,3 +259,25 @@ Depois das cinco fatias e sem `xfail(strict=True)` pendente:
 - Resultado da regressão total: não executada.
 - `xfail(strict=True)` pendentes no escopo: nenhum criado nesta etapa.
 - Documentação atualizada: item, refinamento, índice e roadmap da 1.6.0.
+
+
+## Implementação autorizada — 2026-11-26
+
+Usuário aprovou o refinamento 42c95c0 e solicitou implementação. Branch pai
+feature/BL-0008-autoexclusao-anonimizacao-conta, mesma worktree, base develop
+42c95c0. Não integrar ou ativar callback em ambiente real sem liberação.
+
+### Inventário e contratos iniciais — 2026-11-26
+
+Perfil: users.email/name/password_hash/tupa_user_id/last_login_at; sessão:
+access_sessions.subject/encrypted_tokens; vínculos: groups.owner_id e group_members;
+notificações: destinatário e ator em mensagem; auditoria: snapshots livres e ator.
+Histórico financeiro e textos livres de compras são mantidos, sem varrer nomes
+por substring em itens/valores. Tombstone SHA-256 por produto/UUID impede recriação
+sem manter UUID em claro no perfil. Trata-se de pseudonimização técnica para
+idempotência, não garantia de impossibilidade absoluta de reidentificação.
+
+Contratos RED executados antes do núcleo: ausência dos módulos/rotas confirmada.
+Primeira rodada GREEN: 39 testes de exclusão e reset/privacidade aprovados.
+Etapa 1: 2/2 contratos locais; jornada e callback ainda em implementação.
+Homologação com serviço Tupã 1.2.0 real e aceite manual continuam posteriores.
