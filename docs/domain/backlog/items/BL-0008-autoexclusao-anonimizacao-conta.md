@@ -74,7 +74,7 @@ legais e aguardar processamento manual.
 | Dependências | Tupã 1.2.0; `Product.base_url` do Jaci; fluxo `POST/GET /requests`, cancelamento e carência; callback `DELETE /internal/users/{user_id}` autenticado por JWT; inventário local de identificadores/restrições; transferência prévia em grupo com outros membros; aviso/aceite e exclusão lógica dos grupos individuais |
 | Duplicidades | Nenhuma identificada no Jaci; a saga e o contrato de exclusão já entregues pelo Tupã são dependências externas, não uma duplicidade desta adaptação local |
 | Responsável pela próxima etapa | Engenharia Jaci |
-| Próximo passo | Homologar com Tupã 1.2.0, obter aceite manual e liberar integração/publicação; callback de produção permanece desabilitado |
+| Próximo passo | Homologação aprovada; código integrado à release/v1.6.0, aguardando publicação e ativação coordenada em produção |
 
 ## Acompanhamento até produção
 
@@ -126,3 +126,11 @@ excluir logicamente esse grupo com a conta, após aviso e aceite no formulário.
 Proprietário de grupo com outros membros deve transferir antes de solicitar;
 backend bloqueia o POST e reavalia no callback. Histórico financeiro preservado.
 Correção na própria BL-0008, mesma branch, sem ativação ou migração remota.
+
+
+### Homologação com Tupã aprovada — 2026-11-26
+
+Usuário confirmou homologação completa e prontidão para publicação. Cinco
+fatias aprovadas; código 2e18c6c integrado à release/v1.6.0 na mesma worktree.
+Descrição da release em docs/releases/1.6.0.md. Estado em_validacao preservado
+até confirmação da publicação. Nenhuma mudança em ambiente real neste registro.

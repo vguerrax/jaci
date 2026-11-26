@@ -5,17 +5,17 @@
     "semantic_hash": "5f1762276fe1ecb343b8e1e98bd48168"
   },
   "app/__init__.py": {
-    "mtime": 1795555168.739411,
-    "ast_hash": "e0d1b23a147e8cfd742115011b674589",
+    "mtime": 1795721730.5082068,
+    "ast_hash": "6dc2f6c25aa8c80ac2da4e5b3df29fb2",
     "semantic_hash": ""
   },
   "app/config.py": {
-    "mtime": 1795555168.739411,
-    "ast_hash": "4a52f47f10be1b04a0916a2de01ed9e5",
+    "mtime": 1795721730.5085068,
+    "ast_hash": "65bc97b6fb1c6331a312107054fc66a9",
     "semantic_hash": ""
   },
   "app/database.py": {
-    "mtime": 1795720668.6250405,
+    "mtime": 1795721693.2741826,
     "ast_hash": "cc7da87ca3c5d6fe1d4dffee9809ed0e",
     "semantic_hash": ""
   },
@@ -25,12 +25,12 @@
     "semantic_hash": ""
   },
   "app/main.py": {
-    "mtime": 1795697759.6040697,
+    "mtime": 1795721693.2741826,
     "ast_hash": "96dfc33cf9352425e0ab9ac9f6024f70",
     "semantic_hash": ""
   },
   "app/models/__init__.py": {
-    "mtime": 1795697691.0667124,
+    "mtime": 1795721693.2751825,
     "ast_hash": "3f4a0bd4c89a55fb9181584bcce5fd00",
     "semantic_hash": ""
   },
@@ -50,7 +50,7 @@
     "semantic_hash": "a6cb765aefda2551dbd0cfd0a895f8e9"
   },
   "app/models/group.py": {
-    "mtime": 1795720668.6249285,
+    "mtime": 1795721693.2751825,
     "ast_hash": "8719f40edfd4739549de2c26dcdf1f3c",
     "semantic_hash": ""
   },
@@ -105,7 +105,7 @@
     "semantic_hash": ""
   },
   "app/routers/groups.py": {
-    "mtime": 1795698057.589164,
+    "mtime": 1795721693.2751825,
     "ast_hash": "3a69f0492721498687132272bd5fa123",
     "semantic_hash": ""
   },
@@ -140,7 +140,7 @@
     "semantic_hash": "d58727af5cca0a9b4ff359436788e33b"
   },
   "app/services/auth_service.py": {
-    "mtime": 1795697691.067195,
+    "mtime": 1795721693.2761824,
     "ast_hash": "acedab04161c3c0ccde102be1135199b",
     "semantic_hash": ""
   },
@@ -155,7 +155,7 @@
     "semantic_hash": ""
   },
   "app/services/group_service.py": {
-    "mtime": 1795720668.6254635,
+    "mtime": 1795721693.2761824,
     "ast_hash": "8589d966815c415293b67166d22cbe79",
     "semantic_hash": ""
   },
@@ -220,7 +220,7 @@
     "semantic_hash": "2fb77115c7a3a790c8e9f6953992e051"
   },
   "app/static/js/service-worker.js": {
-    "mtime": 1795697830.2088525,
+    "mtime": 1795721693.2761824,
     "ast_hash": "24986de0f552a3b02a178f3960b9dd4c",
     "semantic_hash": ""
   },
@@ -310,7 +310,7 @@
     "semantic_hash": ""
   },
   "scripts/apply_migrations.py": {
-    "mtime": 1795697691.0668242,
+    "mtime": 1795721693.3131826,
     "ast_hash": "1992d811ac60689ecb495585825c7f0b",
     "semantic_hash": ""
   },
@@ -415,7 +415,7 @@
     "semantic_hash": ""
   },
   "tests/test_pwa.py": {
-    "mtime": 1795697830.2089665,
+    "mtime": 1795721693.3151824,
     "ast_hash": "f93ff6237df01731d279107fb8bdac3e",
     "semantic_hash": ""
   },
@@ -455,7 +455,7 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795720829.6271076,
+    "mtime": 1795721693.2741826,
     "ast_hash": "76798086574fce009625605703047a9a",
     "semantic_hash": ""
   },
@@ -465,7 +465,7 @@
     "semantic_hash": ""
   },
   "app/templates/base.html": {
-    "mtime": 1795721100.457553,
+    "mtime": 1795721693.2761824,
     "ast_hash": "c3dfe1580a5024008be9dbc75acbb365",
     "semantic_hash": ""
   },
@@ -560,7 +560,7 @@
     "semantic_hash": ""
   },
   "app/templates/pages/groups/detail.html": {
-    "mtime": 1795697869.955972,
+    "mtime": 1795721693.2771826,
     "ast_hash": "4e5b6397540c0da15aa45114d8c57d29",
     "semantic_hash": ""
   },
@@ -575,12 +575,12 @@
     "semantic_hash": ""
   },
   "app/templates/pages/legal/privacy.html": {
-    "mtime": 1795720829.6276515,
+    "mtime": 1795721693.2771826,
     "ast_hash": "6efdbeb0a324af75c490c224aeeef1ae",
     "semantic_hash": ""
   },
   "app/templates/pages/legal/terms.html": {
-    "mtime": 1795720829.6275187,
+    "mtime": 1795721693.2771826,
     "ast_hash": "400cfdbc651d2be0479a013fed240436",
     "semantic_hash": ""
   },
@@ -610,7 +610,7 @@
     "semantic_hash": ""
   },
   "app/templates/pages/profile.html": {
-    "mtime": 1795697759.6043787,
+    "mtime": 1795721693.2771826,
     "ast_hash": "5cf5117d653ba82c2b5d8a8f16019504",
     "semantic_hash": ""
   },
@@ -670,7 +670,7 @@
     "semantic_hash": ""
   },
   "docs/domain/backlog/README.md": {
-    "mtime": 1795698155.3773656,
+    "mtime": 1795721693.2781825,
     "ast_hash": "7c93f50c1796a39171bd9546ee9e3ac2",
     "semantic_hash": ""
   },
@@ -715,8 +715,8 @@
     "semantic_hash": ""
   },
   "docs/domain/backlog/items/BL-0008-autoexclusao-anonimizacao-conta.md": {
-    "mtime": 1795720829.626836,
-    "ast_hash": "38cb09adcf5ae4646fbff5050182d0e3",
+    "mtime": 1795721730.5090234,
+    "ast_hash": "6963f1059d1b35630fad135075a13ba4",
     "semantic_hash": ""
   },
   "docs/domain/backlog/items/BL-0009-criptografia-repouso.md": {
@@ -805,7 +805,7 @@
     "semantic_hash": ""
   },
   "docs/domain/user-flows.md": {
-    "mtime": 1795720829.6273842,
+    "mtime": 1795721693.2781825,
     "ast_hash": "ccf9d2023878e63bccc93f270912fc55",
     "semantic_hash": ""
   },
@@ -825,7 +825,7 @@
     "semantic_hash": ""
   },
   "tests/README.md": {
-    "mtime": 1795698155.377896,
+    "mtime": 1795721693.3141825,
     "ast_hash": "8abd0de59f0076bcfda987eea1efef5d",
     "semantic_hash": ""
   },
@@ -865,7 +865,7 @@
     "semantic_hash": "cd46d40e22988cd8f66cd6d571328d25"
   },
   "tests/test_sticky_budget.py": {
-    "mtime": 1795697830.2090747,
+    "mtime": 1795721693.3151824,
     "ast_hash": "403a9073e29038cd714264a178fbe593",
     "semantic_hash": ""
   },
@@ -1030,8 +1030,8 @@
     "semantic_hash": ""
   },
   "docs/domain/backlog/releases.md": {
-    "mtime": 1795559889.4031665,
-    "ast_hash": "39dc75d2f320cb56d1269cb0d6e24272",
+    "mtime": 1795721730.5091934,
+    "ast_hash": "dd379cf45e9d72e02cf4a33c0a2cc156",
     "semantic_hash": ""
   },
   "docs/domain/tasks/BL-0001-operacao-offline-cobertura-rastreabilidade.md": {
@@ -1235,7 +1235,7 @@
     "semantic_hash": ""
   },
   "app/services/access_session_service.py": {
-    "mtime": 1795697956.4425478,
+    "mtime": 1795721693.2751825,
     "ast_hash": "5d1515452c8881fdd97354363476dcfa",
     "semantic_hash": ""
   },
@@ -1250,12 +1250,12 @@
     "semantic_hash": ""
   },
   "app/static/js/session-client.js": {
-    "mtime": 1795698057.5890374,
+    "mtime": 1795721693.2761824,
     "ast_hash": "f43c0fb3aa31ee91dcf12ffa27713369",
     "semantic_hash": ""
   },
   "app/utils/session_http.py": {
-    "mtime": 1795721100.4577196,
+    "mtime": 1795721693.2771826,
     "ast_hash": "51230005c9f62a4cd8ecaefc843b3a2e",
     "semantic_hash": ""
   },
@@ -1345,7 +1345,7 @@
     "semantic_hash": ""
   },
   "app/utils/password_privacy.py": {
-    "mtime": 1795698013.4815986,
+    "mtime": 1795721693.2771826,
     "ast_hash": "6b245e38629cf7830206339116802fa7",
     "semantic_hash": ""
   },
@@ -1355,12 +1355,12 @@
     "semantic_hash": ""
   },
   "tests/helpers/tupa_password_stub.py": {
-    "mtime": 1795697869.956491,
+    "mtime": 1795721693.3141825,
     "ast_hash": "9162dce08defeb6ac97978d96f98ae59",
     "semantic_hash": ""
   },
   "tests/js/password_cache.test.cjs": {
-    "mtime": 1795697830.2091932,
+    "mtime": 1795721693.3141825,
     "ast_hash": "0914577d0e80abe14683ed07b1a98bc3",
     "semantic_hash": ""
   },
@@ -1380,7 +1380,7 @@
     "semantic_hash": ""
   },
   "tests/ui/fixtures/passwords.py": {
-    "mtime": 1795720791.0253737,
+    "mtime": 1795721693.3151824,
     "ast_hash": "78fdeffed2bc6ef57f51bd6017798739",
     "semantic_hash": ""
   },
@@ -1410,93 +1410,103 @@
     "semantic_hash": ""
   },
   "app/models/deleted_identity.py": {
-    "mtime": 1795697691.0468256,
+    "mtime": 1795721693.2751825,
     "ast_hash": "37ae04ad896f18c5b05121e33289fd74",
     "semantic_hash": ""
   },
   "app/routers/account.py": {
-    "mtime": 1795720668.625153,
+    "mtime": 1795721693.2751825,
     "ast_hash": "522b23016d0625b7990d4813c986725c",
     "semantic_hash": ""
   },
   "app/routers/internal_users.py": {
-    "mtime": 1795697691.0498254,
+    "mtime": 1795721693.2751825,
     "ast_hash": "dda00574fea0f309a3a3e5781ed82d17",
     "semantic_hash": ""
   },
   "app/services/account_deletion_service.py": {
-    "mtime": 1795720668.6253457,
+    "mtime": 1795721693.2751825,
     "ast_hash": "1f322b4b71397ce32689b893c6a72d9e",
     "semantic_hash": ""
   },
   "app/services/account_request_service.py": {
-    "mtime": 1795720668.6252491,
+    "mtime": 1795721693.2761824,
     "ast_hash": "ae2d79a9547000014b0c381c0d850627",
     "semantic_hash": ""
   },
   "app/static/js/account-deletion.js": {
-    "mtime": 1795697830.1906812,
+    "mtime": 1795721693.2761824,
     "ast_hash": "8b8758eec6c274227a9de8f79b0f1311",
     "semantic_hash": ""
   },
   "migrations/versions/20261126_0008_deleted_identities.py": {
-    "mtime": 1795697691.0478256,
+    "mtime": 1795721693.3131826,
     "ast_hash": "d88cbaa471fe6c2e5e7a5c1b4aa5fc7b",
     "semantic_hash": ""
   },
   "tests/js/account_deletion_cache.test.cjs": {
-    "mtime": 1795697920.8875873,
+    "mtime": 1795721693.3141825,
     "ast_hash": "17754a69726dd0feafe1a97c88868c54",
     "semantic_hash": ""
   },
   "tests/test_account_deletion.py": {
-    "mtime": 1795720633.6015515,
+    "mtime": 1795721693.3141825,
     "ast_hash": "dabe0d2ed8cd34240d4aea985a049001",
     "semantic_hash": ""
   },
   "tests/test_account_deletion_http.py": {
-    "mtime": 1795720750.2441916,
+    "mtime": 1795721693.3141825,
     "ast_hash": "d3241bae37068b4f0992db5f9471273f",
     "semantic_hash": ""
   },
   "tests/test_account_deletion_privacy.py": {
-    "mtime": 1795698013.4864914,
+    "mtime": 1795721693.3141825,
     "ast_hash": "54e534ad262ee41d7dfef0c8c13a677b",
     "semantic_hash": ""
   },
   "tests/ui/pages/account.py": {
-    "mtime": 1795720696.049911,
+    "mtime": 1795721693.3151824,
     "ast_hash": "384ee9f37cf0512a005cb2ca12c4e137",
     "semantic_hash": ""
   },
   "tests/ui/test_account_deletion_playwright.py": {
-    "mtime": 1795720791.0431597,
+    "mtime": 1795721693.3151824,
     "ast_hash": "842c37e91fe5c0764f8afff3d165eae6",
     "semantic_hash": ""
   },
   "app/templates/pages/account_deletion.html": {
-    "mtime": 1795720696.0496428,
+    "mtime": 1795721693.2771826,
     "ast_hash": "2f4024a01ff189b935c38fa029401501",
     "semantic_hash": ""
   },
   "docs/domain/tasks/BL-0008-autoexclusao-anonimizacao-conta.md": {
-    "mtime": 1795720861.9224095,
-    "ast_hash": "d293e17e46488efaeb862a492b1b6c22",
+    "mtime": 1795721730.5088215,
+    "ast_hash": "de170e38e69cb6bd169aaa8e350f2531",
     "semantic_hash": ""
   },
   "app/services/account_deletion_policy.py": {
-    "mtime": 1795720668.6073143,
+    "mtime": 1795721693.2751825,
     "ast_hash": "d1bd10729b1bf948f6a8efbaa1e92ad0",
     "semantic_hash": ""
   },
   "migrations/versions/20261126_0009_group_deletion.py": {
-    "mtime": 1795720668.6092286,
+    "mtime": 1795721693.3131826,
     "ast_hash": "bb47ca084c0346f8ead4efe6dea2b269",
     "semantic_hash": ""
   },
   "app/templates/pages/account_deleted.html": {
-    "mtime": 1795721100.4396982,
+    "mtime": 1795721693.2761824,
     "ast_hash": "294e752f6bbb7e3b0e4028072964fb14",
+    "semantic_hash": ""
+  },
+  "docs/releases/1.6.0-publicacao.md": {
+    "mtime": 1795721730.5142066,
+    "ast_hash": "9ff81f7b4e3d95396ab66bc1eedd2e0e",
+    "semantic_hash": ""
+  },
+  "docs/releases/1.6.0.md": {
+    "mtime": 1795721730.5122068,
+    "ast_hash": "844c90115129ee57bc8fe643cf033de3",
     "semantic_hash": ""
   }
 }

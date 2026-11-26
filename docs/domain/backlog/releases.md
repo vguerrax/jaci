@@ -219,3 +219,12 @@ publicado na 1.5.0, solicitação, acompanhamento e cancelamento de exclusão de
 conta, callback do Tupã e anonimização local preservando histórico e grupos.
 O refinamento está pronto para implementação e aguarda aprovação explícita;
 nenhuma nova implementação foi autorizada por esta etapa documental.
+
+
+## Candidata 1.6.0 homologada — 2026-11-26
+
+BL-0008 homologada com Tupã pelo usuário e integrada à release/v1.6.0,
+com solicitação/cancelamento, anonimização, transferência de propriedade e
+exclusão lógica dos grupos individuais com aceite. Notas públicas em
+[1.6.0](../../releases/1.6.0.md). Publicação ainda pendente; manter callback
+de produção sob ativação coordenada pelo operador.

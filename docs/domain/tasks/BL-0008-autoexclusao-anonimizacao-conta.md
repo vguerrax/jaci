@@ -249,7 +249,7 @@ Depois das cinco fatias e sem `xfail(strict=True)` pendente:
 | Etapa 1 — Contratos/inventário | `2/2` | `0` | Contratos locais e inventário implementados |
 | Etapa 2 — Jornada | `1/1` | `0` | Solicitação/consulta/cancelamento e UI implementados |
 | Etapa 3 — Callback | `1/1` | `0` | JWT, atomicidade, idempotência, fila e propriedade implementados |
-| Etapa 4 — Homologação | `0/1` | `1` | Automação local pronta; serviço real, aceite e publicação pendentes |
+| Etapa 4 — Homologação | `1/1` | `0` | Homologação Tupã e aceite aprovados; publicação pendente |
 
 ## Fechamento
 
@@ -410,3 +410,17 @@ Validação focal: 33 testes de conta/privacidade/acesso/sessão aprovados (2,32
 cinco cenários de navegador aprovados (6,14s), templates/diff válidos e grafo
 atualizado por AST. Sem nova migração, alteração de ambiente ou deploy.
 Estado continua em_validacao; homologação real/aceite e publicação pendentes.
+
+
+## Homologação aprovada e integração à release — 2026-11-26
+
+Usuário confirmou homologação completa com Tupã e autorizou integrar à release.
+Criada release/v1.6.0 da develop 42c95c0 e integrado o candidato 2e18c6c,
+incluindo correção de grupos e página de confirmação. Mesma worktree, checkout
+na release. Cinco fatias entregues e homologadas; estado em_validacao até
+publicação informada. Sem merge à develop/main, push, tag ou deploy automático.
+Metadados 1.6.0 e descrição pública preparados; ambientes reais preservados.
+
+Integração autorizada: cbc12f4 na release/v1.6.0. Notas públicas e roteiro em
+docs/releases/1.6.0.md e 1.6.0-publicacao.md. Metadados 1.6.0/override,
+sintaxe publish.sh e diff conferidos. Preparação fica no commit deste registro.

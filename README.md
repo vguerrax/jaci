@@ -598,3 +598,6 @@ Se restaurar backup anterior a uma exclusão, reaplicar os registros de exclusã
 antes de liberar acesso. Textos livres de compras eventualmente preenchidos com
 dados pessoais precisam de análise específica; a anonimização não modifica
 nomes/observações de itens nem valores por comparação textual.
+
+Notas da candidata homologada: [Jaci 1.6.0](docs/releases/1.6.0.md).
+Procedimento operacional: [publicação 1.6.0](docs/releases/1.6.0-publicacao.md).
