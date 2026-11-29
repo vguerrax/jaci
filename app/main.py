@@ -41,6 +41,10 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 # Routers
 app.include_router(auth_router)
 app.include_router(passwords_router)
+from app.routers.internal_users import router as internal_users_router
+app.include_router(internal_users_router)
+from app.routers.account import router as account_router
+app.include_router(account_router)
 app.include_router(groups_router)
 app.include_router(categories_router)
 app.include_router(templates_router)

@@ -16,6 +16,9 @@ logger = logging.getLogger("jaci.groups")
 
 def create_group(db: Session, name: str, owner: User) -> Group:
     """Cria um novo grupo e adiciona o owner como membro."""
+    locked = db.scalar(select(User).where(User.id == owner.id).with_for_update().execution_options(populate_existing=True))
+    if not locked or not locked.is_active:
+        raise ValueError('Conta inativa.')
     group = Group(name=name.strip(), owner_id=owner.id)
     db.add(group)
     db.flush()
@@ -51,7 +54,7 @@ def get_user_groups(db: Session, user: User) -> list[Group]:
         db.execute(
             select(Group)
             .join(group_members, Group.id == group_members.c.group_id)
-            .where(group_members.c.user_id == user.id)
+            .where(group_members.c.user_id == user.id, Group.deleted_at.is_(None))
             .order_by(Group.name)
         )
         .scalars()
@@ -66,6 +69,7 @@ def get_group_by_id(db: Session, group_id: int, user: User) -> Optional[Group]:
         .join(group_members, Group.id == group_members.c.group_id)
         .where(
             Group.id == group_id,
+            Group.deleted_at.is_(None),
             group_members.c.user_id == user.id,
         )
     )
@@ -190,6 +194,14 @@ async def invite_member(
 
 def add_member_to_group(db: Session, group_id: int, user: User) -> bool:
     """Adiciona usuário a um grupo. Retorna True se adicionado, False se já membro."""
+    active = db.scalar(select(User).where(User.id == user.id).with_for_update().execution_options(populate_existing=True))
+    if not active or not active.is_active:
+        return False
+    group = db.scalar(select(Group).where(Group.id == group_id).with_for_update()
+                      .execution_options(populate_existing=True))
+    if not group or group.deleted_at is not None:
+        db.rollback()
+        return False
     existing = db.scalar(
         select(group_members).where(
             group_members.c.user_id == user.id,
@@ -276,3 +288,19 @@ def switch_active_group(request, group_id: int, user: User) -> dict:
     # A validação de pertencimento é feita na rota
     request.session["active_group_id"] = group_id
     return {"success": True}
+
+
+def transfer_ownership(db: Session, group_id: int, actor: User, target_id: int) -> bool:
+    """Transferência explícita para membro ativo; nunca selecionar automaticamente."""
+    people = db.scalars(select(User).where(User.id.in_([actor.id, target_id]))
+                         .order_by(User.id).with_for_update().execution_options(populate_existing=True)).all()
+    target = next((person for person in people if person.id == target_id and person.is_active), None)
+    group = db.scalar(select(Group).where(Group.id == group_id).with_for_update())
+    membership = db.scalar(select(group_members.c.user_id).where(
+        group_members.c.group_id == group_id, group_members.c.user_id == target_id))
+    if not group or group.deleted_at is not None or group.owner_id != actor.id or not actor.is_active or not target or not membership or target_id == actor.id:
+        db.rollback()
+        return False
+    group.owner_id = target_id
+    db.commit()
+    return True

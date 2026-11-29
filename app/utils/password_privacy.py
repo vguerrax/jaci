@@ -15,6 +15,7 @@ SENSITIVE_QUERY = re.compile(
 
 def _redact(value):
     if isinstance(value, str):
+        value = re.sub(r"/internal/users/[0-9a-fA-F-]{36}", "/internal/users/[redacted]", value)
         return SENSITIVE_QUERY.sub(r"\1?[redacted]", value)
     if isinstance(value, tuple):
         return tuple(_redact(item) for item in value)
