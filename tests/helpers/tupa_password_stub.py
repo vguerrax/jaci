@@ -36,6 +36,7 @@ class PasswordProvider:
         self.reset_tokens = {}
         self.outbox = []
         self.calls = []
+        self.tickets = {}
 
     def tokens(self, subject):
         account = self.accounts[subject]
@@ -63,6 +64,27 @@ class PasswordProvider:
 
     def handle(self, method, path, headers, body):
         self.calls.append(path)
+        if path.startswith('/requests'):
+            subject = self.access(headers.get('authorization', '').removeprefix('Bearer '))
+            if not subject:
+                return 401, {'detail':'Unauthorized'}
+            if method == 'GET' and path == '/requests':
+                return 200, list(self.tickets.values())
+            if method == 'POST' and path == '/requests':
+                if body.get('product_id') != PRODUCT_ID:
+                    return 400, {'detail':'Product mismatch'}
+                ticket = dict(id=str(uuid.uuid4()), user_id=subject['sub'], product_id=PRODUCT_ID,
+                    type='account_deletion', status='open', created_at='2026-11-26T12:00:00Z',
+                    scheduled_deletion_at='2026-12-26T12:00:00Z', canceled_at=None)
+                self.tickets[ticket['id']] = ticket
+                return 201, ticket
+            ticket = self.tickets.get(path.split('/')[2])
+            if not ticket or ticket['user_id'] != subject['sub']:
+                return 404, {'detail':'Not found'}
+            if path.endswith('/cancel'):
+                ticket.update(status='closed', canceled_at='2026-11-26T12:00:00Z', scheduled_deletion_at=None)
+            return 200, ticket
+
         bearer = headers.get("authorization", "").removeprefix("Bearer ")
         credential = headers.get("x-service-token")
         if path in {"/.well-known/jwks", "/.well-known/jwks.json"}:

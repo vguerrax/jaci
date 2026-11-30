@@ -569,3 +569,35 @@ não usa o Tupã existente e não modifica `.env.test`.
 O código de BL-0010/BL-0019 foi integrado à develop pelo PR #48 e teve aceite
 manual aprovado. Antes de publicar, preparar a ativação do guard e a chave de
 sessão em produção conforme o roteiro; o padrão permanece desativado.
+
+
+### Exclusão de conta — candidata 1.6.0 (BL-0008)
+
+Perfil → Gerenciar exclusão da conta permite solicitar, consultar e cancelar
+no Tupã (carência de 30 dias). Requer sessão protegida e Tupã 1.2.0. O callback
+DELETE /internal/users/{UUID-Tupã} valida JWT RS256 emitido pela saga, não token
+de serviço. Proprietário de grupo com outros membros deve transferir a propriedade antes
+de solicitar a exclusão. Grupos individuais são listados para aceite e excluídos
+logicamente junto com a conta, preservando o histórico.
+Histórico de compras permanece com identidade anonimizada. Após sucesso,
+reconexão confirmada remove a partição local da conta; a solicitação não apaga fila.
+Migração 20261126_0008 é aplicada na inicialização; não foi aplicada a seus bancos.
+
+A integração real e o aceite da 1.6.0 estão pendentes. Manter o callback
+**desabilitado no Tupã** até homologação/publicação. Cadastro da URL e ativação
+são ações do operador. Não executar exclusões em contas reais como teste.
+
+Testes sintéticos, sem usar seu banco nem reescrever .env.test:
+
+```bash
+./scripts/run_tests.sh --coverage
+JACI_UI_PASSWORD_FLOWS=1 ./scripts/run_ui_tests.sh tests/ui/test_password_recovery_playwright.py tests/ui/test_account_deletion_playwright.py
+```
+
+Se restaurar backup anterior a uma exclusão, reaplicar os registros de exclusão
+antes de liberar acesso. Textos livres de compras eventualmente preenchidos com
+dados pessoais precisam de análise específica; a anonimização não modifica
+nomes/observações de itens nem valores por comparação textual.
+
+Notas da candidata homologada: [Jaci 1.6.0](docs/releases/1.6.0.md).
+Procedimento operacional: [publicação 1.6.0](docs/releases/1.6.0-publicacao.md).

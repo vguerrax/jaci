@@ -191,7 +191,7 @@
             <p>6.2. <b>Após solicitação de exclusão de conta:</b></p>
             <ul>
                 <li>Seus dados pessoais (e-mail, nome de exibição, hash de senha) serão <b>permanentemente removidos</b>
-                    em até 30 dias.</li>
+                    após a carência de 30 dias e a resolução de pendências de propriedade dos grupos compartilhados.</li>
                 <li><b>Exceções</b> (dados que podem permanecer anonimizados para fins legítimos):
                     <ul>
                         <li>Histórico de compras em grupos compartilhados: o registro "item X foi comprado por [nome]"
@@ -203,6 +203,13 @@
             </ul>
             <p>6.3. <b>Exclusão manual pelo Operador:</b> podemos remover dados a qualquer tempo por necessidade técnica
                 ou jurídica.</p>
+            <p>A solicitação e seu estado ficam disponíveis no perfil, com processamento pelo Tupã.
+                Preservamos um marcador técnico pseudonimizado para impedir a recriação da identidade removida e
+                reconhecer callbacks repetidos. Autoria financeira mantém uma referência interna com nome “Usuário removido”.
+                Notificações pessoais e snapshots de auditoria do titular são removidos ou minimizados.
+                Dispositivos offline limpam a partição da conta quando recebem a confirmação do servidor;
+                não é possível apagar remotamente um dispositivo que permanece desconectado.
+                Backups seguem sua retenção e uma restauração deve reaplicar as exclusões antes de liberar acesso.</p>
             <h5>7. Seus direitos (LGPD – Art. 18)</h5>
             <p>Você pode, a qualquer momento e gratuitamente, solicitar ao Controlador:</p>
             <ol>

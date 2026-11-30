@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jaci-';
-const CACHE_VERSION = 'v34';
+const CACHE_VERSION = 'v35';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
 const PAGE_CACHE = `${CACHE_PREFIX}pages-${CACHE_VERSION}`;
@@ -26,6 +26,7 @@ const SHELL_ASSETS = [
     '/static/js/pwa-install.js',
     '/static/js/sync-status.js',
     '/static/js/session-client.js',
+    '/static/js/account-deletion.js',
     '/static/img/jaci-2.png',
     '/static/img/icon-192.png',
     '/static/img/icon-512.png',
@@ -104,6 +105,7 @@ self.addEventListener('fetch', function (event) {
 function isSensitiveAuthRequest(request) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '');
+    if (url.origin === self.location.origin && (path.startsWith('/auth/account/') || path.startsWith('/internal/users/'))) return true;
     return url.origin === self.location.origin && [
         '/reset-password', '/auth/reset-password',
         '/auth/forgot-password', '/auth/profile/password',
@@ -204,6 +206,12 @@ async function networkFirstPage(request) {
     }
 
     try {
+        if (response.headers.get('X-Jaci-Account-Deleted') === '1') {
+            const state = await caches.open(SESSION_STATE_CACHE);
+            const owner = await (await state.match(OWNER_MARKER))?.text();
+            if (owner) await caches.delete(OWNER_PAGE_PREFIX + owner);
+            await state.delete(OWNER_MARKER);
+        }
         const guarded = await guardObserved(response);
         if (guarded && navigation) {
             const owner = response.headers.get('X-Jaci-Offline-Owner') || '';
@@ -225,6 +233,12 @@ async function networkFirstPage(request) {
 async function networkFirstApi(request) {
     try {
         const response = await fetch(request);
+        if (response.headers.get('X-Jaci-Account-Deleted') === '1') {
+            const state = await caches.open(SESSION_STATE_CACHE);
+            const owner = await (await state.match(OWNER_MARKER))?.text();
+            if (owner) await caches.delete(OWNER_PAGE_PREFIX + owner);
+            await state.delete(OWNER_MARKER);
+        }
         const guarded = await guardObserved(response);
         if (response.ok && !guarded) {
             const cache = await legacyCache(API_CACHE);

@@ -1,8 +1,11 @@
 # Planejamento de releases após a 1.3.0
 
 Base anterior: v1.3.0, commit ff16202, em 2026-10-28.
-Publicação atual: v1.4.0, commit a1e188e, em 2026-10-29, informada pelo usuário.
-Validação offline confirmada pelo usuário; entregas da 1.4.0 concluídas no índice.
+Publicação atual: 1.5.0, confirmada pelo usuário em 2026-11-11; BL-0010 e
+BL-0019 concluídas no índice. Commit implantado não informado; tag observada
+v1.5.0 em d959aff antecede a preparação 98ece73, já presente na main 903cb1b.
+A divergência está registrada no roteiro da release. A 1.4.0 foi publicada
+em a1e188e, com validação offline aprovada.
 Plano solicitado pelo usuário em 2026-10-28. Versões são alvos sem datas fixas;
 associação não altera prioridade, estado nem substitui aprovação do refinamento.
 O [índice](README.md) e os itens são a fonte dos estados; esta visão não os duplica.
@@ -11,7 +14,7 @@ O [índice](README.md) e os itens são a fonte dos estados; esta visão não os 
 | --- | --- | --- |
 | 1.4.0 | Ferramentas, ambiente isolado, testes e rastreabilidade offline | [BL-0026](items/BL-0026-ferramentas-ambiente-testes.md), [BL-0011](items/BL-0011-ampliar-cobertura-testes-ui.md), [BL-0001](items/BL-0001-operacao-offline-cobertura-rastreabilidade.md) |
 | 1.5.0 | Redefinição de senha e continuidade da sessão | [BL-0010](items/BL-0010-reset-senha-login-area-logada.md), [BL-0019](items/BL-0019-sessao-autenticada-oito-horas-inatividade.md) |
-| 1.6.0 | Exclusão e anonimização de conta | [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) |
+| 1.6.0 | Homologação do reset, exclusão e anonimização de conta | [BL-0008](items/BL-0008-autoexclusao-anonimizacao-conta.md) |
 | 1.7.0 | Ordenação de compras, categorias e autocomplete | [BL-0023](items/BL-0023-priorizar-compras-status-data.md), [BL-0022](items/BL-0022-unificar-lista-categorias.md), [BL-0024](items/BL-0024-autocomplete-itens-historico.md) |
 | 1.8.0 | Unidades de medida | [BL-0002](items/BL-0002-unidades-medida.md) |
 | 1.9.0 | Histórico de preços | [BL-0003](items/BL-0003-historico-precos.md) |
@@ -205,3 +208,23 @@ Integração confirmada no PR #48, develop 5e9d777. A release/v1.5.0 recebe
 e metadados 1.5.0. Candidato local validado com regressão/cobertura, UI e build
 Docker isolado. O roteiro registra a ativação do guard/chave ainda necessária em
 produção; arquivos reais de ambiente preservados. Jaci 1.5.0 ainda não publicado.
+
+
+## Publicação 1.5.0 confirmada — 2026-11-11
+
+Usuário confirmou publicação; BL-0010 e BL-0019 concluídas com seus aceites
+manuais aprovados. Ver [registro e ressalva de rastreabilidade](../../releases/1.5.0-publicacao.md#registro-de-publicação--2026-11-11).
+A 1.6.0 permanece planejada exclusivamente para BL-0008: homologação do reset
+publicado na 1.5.0, solicitação, acompanhamento e cancelamento de exclusão de
+conta, callback do Tupã e anonimização local preservando histórico e grupos.
+O refinamento está pronto para implementação e aguarda aprovação explícita;
+nenhuma nova implementação foi autorizada por esta etapa documental.
+
+
+## Candidata 1.6.0 homologada — 2026-11-26
+
+BL-0008 homologada com Tupã pelo usuário e integrada à release/v1.6.0,
+com solicitação/cancelamento, anonimização, transferência de propriedade e
+exclusão lógica dos grupos individuais com aceite. Notas públicas em
+[1.6.0](../../releases/1.6.0.md). Publicação ainda pendente; manter callback
+de produção sob ativação coordenada pelo operador.

@@ -192,3 +192,14 @@ de senha. O modo UI habitual mantém as guardas anteriores e a suíte de compras
 Resultados, migração PostgreSQL/concorrência e pendências de aceite/publicação
 ficam no [refinamento da BL-0010](../docs/domain/tasks/BL-0010-reset-senha-login-area-logada.md).
 A entrega real de e-mail, base_url e redaction do Caddy são verificações do operador.
+
+
+## BL-0008 — Exclusão e anonimização
+
+Contratos em test_account_deletion.py, test_account_deletion_http.py e
+ test_account_deletion_privacy.py; Node em js/account_deletion_cache.test.cjs.
+Callback JWT/ownership/idempotência, rollback, bloqueio de recriação, histórico
+financeiro e partição offline são verificados em recursos sintéticos.
+UI usa pages/account.py e test_account_deletion_playwright.py via o modo de
+provedor sintético JACI_UI_PASSWORD_FLOWS=1. Homologação real e aceite não são
+substituídos pelo stub; evidências e pendências no refinamento BL-0008.

@@ -207,4 +207,16 @@
     </div>
 </div>
 {% endif %}
+{% if is_owner %}
+<div class="card-jaci p-4 mt-4"><h2 class="h5">Transferir propriedade</h2>
+<p>Escolha quem ficará responsável pelo grupo. Você continuará como membro.</p>
+<form method="post" action="/groups/{{ group.id }}/transfer-owner">
+{% include 'components/session_csrf.html' %}
+<label for="transfer-owner" class="form-label">Novo proprietário</label>
+<select id="transfer-owner" name="target_id" class="form-select mb-3" required>
+<option value="">Escolha um membro</option>
+{% for member in members %}{% if member.id != user.id and member.is_active %}
+<option value="{{ member.id }}">{{ member.name or member.email }}</option>{% endif %}{% endfor %}</select>
+<button class="btn btn-outline-secondary" type="submit">Confirmar transferência</button>
+</form></div>{% endif %}
 {% endblock %}

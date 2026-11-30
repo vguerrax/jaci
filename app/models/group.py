@@ -35,6 +35,8 @@ class Group(Base):
         nullable=False,
     )
 
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
     # Relationships
     owner: Mapped["User"] = relationship(
         "User",
